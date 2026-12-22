@@ -303,6 +303,33 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 #orderForm button{grid-column:1/-1;margin-top:4px;min-height:48px}
 #orderMsg{grid-column:1/-1;margin-top:2px}
 @media(max-width:560px){.order{padding:20px 16px}.order-cta{padding:16px}#orderForm{grid-template-columns:1fr}#orderForm .row4{grid-template-columns:1fr 1fr}}
+
+/* carrossel de e-books (capas provisórias — trocar pelas capas novas aprovadas) */
+#ebooks .eb-stage{position:relative;margin-top:44px;background:linear-gradient(150deg,#1a3324,#101d14 60%);border:1px solid var(--line);border-radius:18px;padding:44px 48px;overflow:hidden}
+#ebooks .eb-slide{display:none;grid-template-columns:300px 1fr;gap:52px;align-items:center}
+#ebooks .eb-slide.on{display:grid;animation:eb-in .65s ease both}
+@keyframes eb-in{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+#ebooks .eb-slide.out{display:grid;position:absolute;inset:44px 48px;animation:eb-out .5s ease both;pointer-events:none}
+@keyframes eb-out{to{opacity:0;transform:translateX(-46px)}}
+#ebooks .eb-cover{aspect-ratio:4/5;border-radius:6px 12px 12px 6px;overflow:hidden;background:#0a0f0c;box-shadow:-14px 0 0 -6px rgba(255,255,255,.06),0 30px 60px rgba(0,0,0,.6);transform:perspective(900px) rotateY(-7deg)}
+#ebooks .eb-cover img{width:100%;height:100%;object-fit:cover;display:block}
+#ebooks .eb-cover.contain img{object-fit:contain;background:#eef2f0}
+#ebooks .eb-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--green);border:1px solid #2f6b45;background:rgba(28,122,69,.18);padding:5px 14px;border-radius:99px}
+#ebooks .eb-info h3{font-family:"Source Serif 4",serif;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin-top:18px}
+#ebooks .eb-info p{color:var(--body);font-size:17.5px;margin-top:14px;max-width:540px}
+#ebooks .eb-author{color:var(--muted)!important;font-size:15px!important}
+#ebooks .eb-foot{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:30px}
+#ebooks .eb-price{font-weight:700;font-size:18px}#ebooks .eb-price small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+#ebooks .eb-btn{min-height:52px;padding:13px 26px;border-radius:8px;border:0;background:var(--btn);color:#fff;font:600 16px inherit;cursor:pointer;box-shadow:0 10px 26px rgba(20,90,50,.45)}
+#ebooks .eb-controls{display:flex;align-items:center;gap:18px;margin-top:30px}
+#ebooks .eb-arrow{width:46px;height:46px;border-radius:50%;border:1px solid #44634e;background:rgba(255,255,255,.04);color:var(--ink);font-size:20px;cursor:pointer}
+#ebooks .eb-arrow:hover{border-color:var(--green);color:var(--green)}
+#ebooks .eb-dots{display:flex;gap:9px}#ebooks .eb-dot{width:11px;height:11px;border-radius:99px;border:0;background:#33503c;cursor:pointer;padding:0;transition:all .3s}
+#ebooks .eb-dot.on{width:34px;background:var(--green)}
+#ebooks .eb-progress{flex:1;height:3px;background:#22382a;border-radius:2px;overflow:hidden}#ebooks .eb-progress i{display:block;height:100%;width:0;background:var(--green)}
+#ebooks .eb-note{margin-top:26px;color:var(--muted);font-size:14.5px;border-left:3px solid var(--green);padding-left:14px;max-width:760px}
+@media(max-width:760px){#ebooks .eb-stage{padding:30px 22px}#ebooks .eb-slide{grid-template-columns:1fr;gap:28px;justify-items:center;text-align:center}#ebooks .eb-cover{width:min(260px,72vw)}#ebooks .eb-info p{margin-left:auto;margin-right:auto}#ebooks .eb-foot{justify-content:center}#ebooks .eb-slide.out{inset:30px 22px}}
+@media(prefers-reduced-motion:reduce){#ebooks .eb-slide.on,#ebooks .eb-slide.out{animation:none}}
 </style>
 </head>
 <body>
@@ -551,70 +578,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
         </div>
   </section>
 
-  <section class="ebooks" id="ebooks">
-    <div class="wrap">
-      <div class="rule"></div>
-      <h2>E-books do Canal Renal</h2>
-      <p class="lead">Escrito por quem vive o tratamento. Toque num título para ver.</p>
-
-      <article class="featured-book" aria-live="polite">
-        <div class="cover" id="featCover" style="--cover:#1c7a45" aria-hidden="true">
-          <span class="cover-tag" id="featCoverTag">Alimentação</span>
-          <span class="cover-title" id="featCoverTitle">O fim do medo do potássio</span>
-          <span class="cover-author" id="featCoverAuthor">Marcel Zanetti</span>
-          <span class="cover-brand">Canal Renal</span>
-        </div>
-        <div>
-          <span class="tag" id="featTag">Alimentação · em destaque</span>
-          <h3 id="featTitle">O fim do medo do potássio</h3>
-          <p class="desc" id="featDesc">Potássio sem pânico: entender o exame, a comida e o risco real, para parar de viver com medo do prato.</p>
-          <p class="author" id="featAuthor">Marcel Zanetti · @canalrenal</p>
-          <div class="featured-foot">
-            <span class="featured-price">Preço<small>a definir</small></span>
-            <button class="btn btn-green" type="button" id="featBtn" data-soon="O fim do medo do potássio">Link de compra a definir</button>
-          </div>
-        </div>
-      </article>
-
-      <div class="book-grid" role="group" aria-label="Escolher e-book para ver em destaque">
-        <button class="book-card on" type="button" aria-pressed="true" data-tag="Alimentação" data-title="O fim do medo do potássio" data-desc="Potássio sem pânico: entender o exame, a comida e o risco real, para parar de viver com medo do prato." data-author="Marcel Zanetti · @canalrenal" data-cover-author="Marcel Zanetti" data-color="#1c7a45">
-          <span class="cover" style="--cover:#1c7a45" aria-hidden="true"><span class="cover-tag">Alimentação</span><span class="cover-title">O fim do medo do potássio</span><span class="cover-author">Marcel Zanetti</span></span>
-          <span><span class="bc-tag">Alimentação</span><br><span class="bc-title">O fim do medo do potássio</span></span>
-          <span class="bc-more">Em destaque ↑</span>
-        </button>
-        <button class="book-card" type="button" aria-pressed="false" data-tag="Hemodiálise" data-title="Cefaleia na hemodiálise" data-desc="A dor de cabeça durante e depois da sessão: por que ela aparece e o que o paciente precisa observar." data-author="por Marcel Zanetti" data-cover-author="Marcel Zanetti" data-color="#14532d">
-          <span class="cover" style="--cover:#14532d" aria-hidden="true"><span class="cover-tag">Hemodiálise</span><span class="cover-title">Cefaleia na hemodiálise</span><span class="cover-author">Marcel Zanetti</span></span>
-          <span><span class="bc-tag">Hemodiálise</span><br><span class="bc-title">Cefaleia na hemodiálise</span></span>
-          <span class="bc-more">Ver em destaque</span>
-        </button>
-        <button class="book-card" type="button" aria-pressed="false" data-tag="Hemodiálise" data-title="Entendo peso seco" data-desc="Peso seco explicado sem complicação: o que é, como é ajustado e por que errar nele cobra caro na sessão." data-author="por Marcel Zanetti" data-cover-author="Marcel Zanetti" data-color="#0f5132">
-          <span class="cover" style="--cover:#0f5132" aria-hidden="true"><span class="cover-tag">Hemodiálise</span><span class="cover-title">Entendo peso seco</span><span class="cover-author">Marcel Zanetti</span></span>
-          <span><span class="bc-tag">Hemodiálise</span><br><span class="bc-title">Entendo peso seco</span></span>
-          <span class="bc-more">Ver em destaque</span>
-        </button>
-        <button class="book-card" type="button" aria-pressed="false" data-tag="Transplante" data-title="Fila de transplante" data-desc="Como funciona a fila de transplante renal no Brasil, quem entra, quem espera e o que ninguém te conta." data-author="Marcel Zanetti · @canalrenal" data-cover-author="Marcel Zanetti" data-color="#166534">
-          <span class="cover" style="--cover:#166534" aria-hidden="true"><span class="cover-tag">Transplante</span><span class="cover-title">Fila de transplante</span><span class="cover-author">Marcel Zanetti</span></span>
-          <span><span class="bc-tag">Transplante</span><br><span class="bc-title">Fila de transplante</span></span>
-          <span class="bc-more">Ver em destaque</span>
-        </button>
-        <button class="book-card" type="button" aria-pressed="false" data-tag="DRC" data-title="Consequências do acúmulo da doença do alumínio na DRC" data-desc="O que o acúmulo de alumínio pode causar no corpo de quem tem doença renal crônica — e por que isso importa." data-author="por Marcel Zanetti" data-cover-author="Marcel Zanetti" data-color="#365314">
-          <span class="cover" style="--cover:#365314" aria-hidden="true"><span class="cover-tag">DRC</span><span class="cover-title">Consequências do acúmulo da doença do alumínio na DRC</span><span class="cover-author">Marcel Zanetti</span></span>
-          <span><span class="bc-tag">DRC</span><br><span class="bc-title">Consequências do acúmulo da doença do alumínio na DRC</span></span>
-          <span class="bc-more">Ver em destaque</span>
-        </button>
-        <button class="book-card" type="button" aria-pressed="false" data-tag="Hemodiálise" data-title="Reuso em capilares na hemodiálise" data-desc="O reuso do capilar em debate: o que é, o que está em jogo para o paciente e por que essa pauta importa." data-author="por Marcel Zanetti" data-cover-author="Marcel Zanetti" data-color="#134e4a">
-          <span class="cover" style="--cover:#134e4a" aria-hidden="true"><span class="cover-tag">Hemodiálise</span><span class="cover-title">Reuso em capilares na hemodiálise</span><span class="cover-author">Marcel Zanetti</span></span>
-          <span><span class="bc-tag">Hemodiálise</span><br><span class="bc-title">Reuso em capilares na hemodiálise</span></span>
-          <span class="bc-more">Ver em destaque</span>
-        </button>
-        <button class="book-card" type="button" aria-pressed="false" data-tag="DRC" data-title="Tirzepatida (Mounjaro) na DRC" data-desc="A tirzepatida em quem tem doença renal crônica: o que se sabe, o que observar e as perguntas certas a fazer." data-author="Marcel Zanetti · @canalrenal" data-cover-author="Marcel Zanetti" data-color="#1a3a27">
-          <span class="cover" style="--cover:#1a3a27" aria-hidden="true"><span class="cover-tag">DRC</span><span class="cover-title">Tirzepatida (Mounjaro) na DRC</span><span class="cover-author">Marcel Zanetti</span></span>
-          <span><span class="bc-tag">DRC</span><br><span class="bc-title">Tirzepatida (Mounjaro) na DRC</span></span>
-          <span class="bc-more">Ver em destaque</span>
-        </button>
-      </div>
-    </div>
+  <section class="ebooks" id="ebooks"><div class="wrap"><div class="rule"></div>
+  <h2>E-books do Canal Renal</h2>
+  <p class="lead">Escrito por quem vive o tratamento. Toque num título para ver.</p>
+  <section class="eb-stage" id="ebStage" aria-live="polite">
+  <article class="eb-slide on" data-i="0"><div class="eb-cover"><img src="capas-ebooks/capa-potassio.jpg" alt="Capa provisória: O fim do medo do potássio"></div><div class="eb-info"><span class="eb-tag">Alimentação</span><h3>O fim do medo do potássio</h3><p>Potássio sem pânico: entender o exame, a comida e o risco real, para parar de viver com medo do prato.</p><p class="eb-author">Marcel Zanetti · paciente renal há 26 anos</p><div class="eb-foot"><span class="eb-price">Preço<small>a definir</small></span><button class="btn btn-green eb-btn" type="button" data-soon="O fim do medo do potássio">Link de compra a definir</button></div></div></article>
+  <article class="eb-slide" data-i="1"><div class="eb-cover"><img src="capas-ebooks/capa-cefaleia.jpg" alt="Capa provisória: Cefaleia na hemodiálise"></div><div class="eb-info"><span class="eb-tag">Hemodiálise</span><h3>Cefaleia na hemodiálise</h3><p>A dor de cabeça durante e depois da sessão: por que ela aparece e o que o paciente precisa observar.</p><p class="eb-author">Marcel Zanetti · paciente renal há 26 anos</p><div class="eb-foot"><span class="eb-price">Preço<small>a definir</small></span><button class="btn btn-green eb-btn" type="button" data-soon="Cefaleia na hemodiálise">Link de compra a definir</button></div></div></article>
+  <article class="eb-slide" data-i="2"><div class="eb-cover"><img src="capas-ebooks/capa-peso-seco.jpg" alt="Capa provisória: Entendendo o peso seco"></div><div class="eb-info"><span class="eb-tag">Hemodiálise</span><h3>Entendendo o peso seco</h3><p>Por que a balança muda tanto: líquido não é gordura, inchaço tem explicação, controle sem pânico.</p><p class="eb-author">Marcel Zanetti · paciente renal há 26 anos</p><div class="eb-foot"><span class="eb-price">Preço<small>a definir</small></span><button class="btn btn-green eb-btn" type="button" data-soon="Entendendo o peso seco">Link de compra a definir</button></div></div></article>
+  <article class="eb-slide" data-i="3"><div class="eb-cover"><img src="capas-ebooks/capa-mounjaro.jpg" alt="Capa provisória: Mounjaro e o rim"></div><div class="eb-info"><span class="eb-tag">DRC</span><h3>Mounjaro e o rim</h3><p>O que ninguém te conta antes da primeira caneta: febre ou ciência, risco real, perguntas certas.</p><p class="eb-author">Marcel Zanetti · paciente renal há 26 anos</p><div class="eb-foot"><span class="eb-price">Preço<small>a definir</small></span><button class="btn btn-green eb-btn" type="button" data-soon="Mounjaro e o rim">Link de compra a definir</button></div></div></article>
+  <article class="eb-slide" data-i="4"><div class="eb-cover"><img src="capas-ebooks/capa-guia-entrada.jpg" alt="Capa provisória: Vou entrar em hemodiálise. E agora?"></div><div class="eb-info"><span class="eb-tag">Guia gratuito</span><h3>Vou entrar em hemodiálise. E agora?</h3><p>O que você precisa saber nos primeiros dias de tratamento. Menos medo, perguntas certas, começo com direção.</p><p class="eb-author">Marcel Zanetti · paciente renal há 26 anos</p><div class="eb-foot"><span class="eb-price">Preço<small>a definir</small></span><button class="btn btn-green eb-btn" type="button" data-soon="Vou entrar em hemodiálise. E agora?">Link de compra a definir</button></div></div></article>
+  
+  <div class="eb-controls"><button class="eb-arrow" id="ebPrev" aria-label="Anterior">‹</button><div class="eb-dots"><button class="eb-dot on" data-i="0" aria-label="Ver O fim do medo do potássio"></button><button class="eb-dot" data-i="1" aria-label="Ver Cefaleia na hemodiálise"></button><button class="eb-dot" data-i="2" aria-label="Ver Entendendo o peso seco"></button><button class="eb-dot" data-i="3" aria-label="Ver Mounjaro e o rim"></button><button class="eb-dot" data-i="4" aria-label="Ver Vou entrar em hemodiálise. E agora?"></button></div><div class="eb-progress"><i id="ebBar"></i></div><button class="eb-arrow" id="ebNext" aria-label="Próximo">›</button></div>
   </section>
+  </div></section>
 
   <section class="whats" id="grupo">
     <div class="wrap">
@@ -1004,32 +980,33 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
     }else{visible=true;play();}
   }
 
-  /* e-book em destaque: clicar num card troca capa, título, descrição
-     e botão do destaque sem sair da página */
-  var bookCards=document.querySelectorAll('.book-card');
-  bookCards.forEach(function(card){
-    card.addEventListener('click',function(){
-      bookCards.forEach(function(c){
-        c.classList.remove('on');
-        c.setAttribute('aria-pressed','false');
-        c.querySelector('.bc-more').textContent='Ver em destaque';
-      });
-      card.classList.add('on');
-      card.setAttribute('aria-pressed','true');
-      card.querySelector('.bc-more').textContent='Em destaque ↑';
-      document.getElementById('featCover').style.setProperty('--cover',card.getAttribute('data-color'));
-      document.getElementById('featCoverTag').textContent=card.getAttribute('data-tag');
-      document.getElementById('featCoverTitle').textContent=card.getAttribute('data-title');
-      document.getElementById('featCoverAuthor').textContent=card.getAttribute('data-cover-author');
-      document.getElementById('featTag').textContent=card.getAttribute('data-tag')+' · em destaque';
-      document.getElementById('featTitle').textContent=card.getAttribute('data-title');
-      document.getElementById('featDesc').textContent=card.getAttribute('data-desc');
-      document.getElementById('featAuthor').textContent=card.getAttribute('data-author');
-      document.getElementById('featBtn').setAttribute('data-soon',card.getAttribute('data-title'));
-      document.querySelector('.featured-book').scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
-  });
 
+})();
+</script>
+
+<script>
+/* carrossel de e-books: uma capa de cada vez, 2,5s por capa (ritmo aprovado) */
+(function(){
+const slides=[...document.querySelectorAll('#ebooks .eb-slide')],dots=[...document.querySelectorAll('#ebooks .eb-dot')],bar=document.getElementById('ebBar'),stage=document.getElementById('ebStage');
+const DUR=2500;let cur=0,timer=null,start=0,paused=false,raf;
+slides[1].querySelector('.eb-cover').classList.add('contain');
+function show(n){
+ const old=slides[cur];cur=(n+slides.length)%slides.length;
+ if(old!==slides[cur]){old.classList.remove('on');old.classList.add('out');setTimeout(()=>old.classList.remove('out'),520);}
+ slides[cur].classList.add('on');
+ dots.forEach((d,i)=>d.classList.toggle('on',i===cur));restart();
+}
+function tick(t){const p=Math.min(1,(t-start)/DUR);bar.style.width=(p*100)+'%';if(p<1&&!paused)raf=requestAnimationFrame(tick);}
+function restart(){clearTimeout(timer);cancelAnimationFrame(raf);start=performance.now();bar.style.width='0';if(!paused){raf=requestAnimationFrame(tick);timer=setTimeout(()=>show(cur+1),DUR);}}
+function pause(v){paused=v;if(v){clearTimeout(timer);cancelAnimationFrame(raf);}else restart();}
+document.getElementById('ebNext').onclick=()=>show(cur+1);
+document.getElementById('ebPrev').onclick=()=>show(cur-1);
+dots.forEach(d=>d.onclick=()=>show(+d.dataset.i));
+stage.addEventListener('mouseenter',()=>pause(true));stage.addEventListener('mouseleave',()=>pause(false));
+stage.addEventListener('touchstart',()=>pause(true),{passive:true});stage.addEventListener('touchend',()=>setTimeout(()=>pause(false),1200),{passive:true});
+let x0=null;stage.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));x0=null;},{passive:true});
+restart();
 })();
 </script>
 </body>
