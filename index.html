@@ -494,15 +494,36 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 
           <div class="order-cta">
             <h4>Fazer sua encomenda</h4>
-            <p>Toque no botão para abrir o formulário de encomenda em uma nova aba. É rápido: seus dados, as camisetas que você quer e o endereço de entrega.</p>
-            <ul class="order-cta-list">
-              <li>Modelos SIM e Floral, sob encomenda e sem estoque</li>
-              <li>Até quatro itens na mesma encomenda</li>
-              <li>2 adesivos de brinde em cada camiseta</li>
-              <li>Valor, pagamento e prazo confirmados antes da produção</li>
-            </ul>
-            <a class="btn btn-green order-cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdN9ATCUxnSiNanwYXXOm30r16VlN1QK6YqWkT1LDSWgcEbbw/viewform" target="_blank" rel="noopener noreferrer">Fazer encomenda</a>
-            <p class="order-cta-note">Preço a definir. Nada é produzido antes da confirmação e do pagamento.</p>
+            <p>Preencha aqui mesmo, sem sair da página.</p>
+            <form id="orderForm" style="display:grid;gap:10px;margin-top:14px">
+              <input name="nome" placeholder="Seu nome" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px">
+              <input name="email" type="email" placeholder="Seu e-mail" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px">
+              <input name="whatsapp" placeholder="WhatsApp com DDD" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px">
+              <select name="modelo" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"><option value="">Modelo</option><option>SIM</option><option>Floral</option></select>
+              <select name="tipo" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"><option value="">Tipo</option><option>Masculina</option><option>Feminina baby look</option><option>Infantil masculina</option><option>Infantil feminina</option></select>
+              <select name="tamanho" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"><option value="">Tamanho</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>Infantil</option></select>
+              <input name="quantidade" type="number" min="1" value="1" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px">
+              <input name="endereco" placeholder="Endereço completo" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px">
+              <input name="cep" placeholder="CEP" required style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px">
+              <textarea name="observacao" placeholder="Observação (opcional)" rows="3" style="padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"></textarea>
+              <label style="font-size:14px"><input type="checkbox" required> Entendi que é sob encomenda, sem estoque.</label>
+              <button class="btn btn-green order-cta-btn" type="submit">Enviar encomenda</button>
+              <p id="orderMsg" class="order-cta-note"></p>
+            </form>
+            <script>
+            document.getElementById('orderForm').addEventListener('submit', async function(e){
+              e.preventDefault();
+              var f=new FormData(e.target), d={};
+              f.forEach(function(v,k){d[k]=v});
+              d.itens_resumo=d.quantidade+'x '+d.modelo+' '+d.tipo+' '+d.tamanho;
+              var msg=document.getElementById('orderMsg'); msg.textContent='Enviando...';
+              try{
+                await fetch('https://script.google.com/macros/s/AKfycby9Kp_1QHcHIUf921u5HD7-QVtLMd4kkRXiq-V9ddKP4IVdiUKy5LHoZLY4iiE8lApJvg/exec',{method:'POST',mode:'no-cors',body:JSON.stringify(d)});
+                msg.textContent='Encomenda recebida. Vamos confirmar valor, pagamento e prazo com você.';
+                e.target.reset();
+              }catch(err){ msg.textContent='Não consegui enviar. Tenta de novo.'; }
+            });
+            </script>
           </div>
         </div>
       </div>
