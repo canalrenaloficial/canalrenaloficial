@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Catálogo de Vídeos — Canal Renal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#FAF7EE;
+    --verde-900:#06231A;
+    --verde-800:#0A2E1F;
+    --verde-700:#0D3B28;
+    --verde-600:#14663F;
+    --menta:#DFEBDD;
+    --menta-2:#E6EFE3;
+    --menta-viva:#8FE3A8;
+    --texto:#163324;
+    --muted:#5C6E62;
+    --linha:#D8E2D2;
+    --terracota:#C96A45;
+    --radius:18px;
+    --header-h:68px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--creme);color:var(--texto);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--verde-600);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+
+  /* ---------- cabeçalho do site ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;background:var(--verde-900);color:#fff;
+    border-bottom:1px solid rgba(143,227,168,.25);
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;padding:0 20px;min-height:var(--header-h);
+    display:flex;align-items:center;gap:28px;
+  }
+  .logo{
+    font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:27px;
+    letter-spacing:.01em;text-decoration:none;white-space:nowrap;line-height:1;
+  }
+  .logo .renal{color:var(--menta-viva)}
+  .site-nav{display:flex;align-items:center;gap:30px;margin-left:auto}
+  .site-nav a{
+    color:#fff;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;
+    padding:6px 0;border-bottom:2px solid transparent;
+  }
+  .site-nav a:hover{color:var(--menta-viva)}
+  .site-nav a[aria-current="page"]{color:var(--menta-viva);border-bottom-color:var(--menta-viva);font-weight:600}
+  .cta-whats{
+    margin-left:8px;white-space:nowrap;text-decoration:none;color:#fff;font-weight:600;font-size:15px;
+    border:1.5px solid var(--menta-viva);border-radius:10px;padding:10px 18px;
+  }
+  .cta-whats:hover{background:rgba(143,227,168,.14)}
+  @media(max-width:820px){
+    :root{--header-h:104px}
+    .header-inner{flex-wrap:wrap;gap:0 14px;padding-top:12px;padding-bottom:10px;align-content:center}
+    .logo{font-size:24px}
+    .cta-whats{margin-left:auto;padding:8px 13px;font-size:14px}
+    .site-nav{order:3;width:100%;margin-left:0;gap:22px;padding-top:8px;flex-wrap:wrap}
+    .site-nav a{font-size:14.5px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(120deg,var(--verde-900) 0%,var(--verde-800) 55%,var(--verde-700) 100%);color:#fff}
+  .hero-inner{max-width:1180px;margin:0 auto;padding:52px 20px 46px}
+  .eyebrow{
+    margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--menta-viva);
+  }
+  h1{
+    font-family:"Playfair Display",Georgia,serif;font-weight:800;
+    font-size:clamp(40px,7vw,68px);line-height:1.05;margin:0 0 18px;letter-spacing:.005em;
+  }
+  h1 .italico{font-style:italic;color:var(--menta-viva)}
+  .sub{margin:0;max-width:660px;font-size:18px;line-height:1.6;color:#DCE9DC}
+  .sub strong{color:#fff;font-weight:600}
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:34px;padding-top:24px;
+    border-top:1px solid rgba(143,227,168,.3);
+  }
+  .stat .num{font-family:"Playfair Display",Georgia,serif;font-size:34px;font-weight:800;line-height:1;color:#fff}
+  .stat .num em{font-style:italic;color:var(--menta-viva);font-size:22px}
+  .stat .rot{margin-top:5px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#B9D2BC}
+
+  /* ---------- busca ---------- */
+  .toolbar{
+    position:sticky;top:var(--header-h);z-index:30;
+    background:rgba(250,247,238,.94);backdrop-filter:blur(10px);
+    margin:0 -20px;padding:16px 20px 12px;
+  }
+  .searchbox{position:relative}
+  .searchbox svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted);pointer-events:none}
+  #busca{
+    width:100%;min-height:54px;border-radius:14px;
+    border:1.5px solid var(--linha);background:#fff;
+    color:var(--texto);font-size:17px;font-family:inherit;
+    padding:12px 48px 12px 48px;box-shadow:0 4px 18px rgba(10,46,31,.06);
+  }
+  #busca::placeholder{color:#8A9A8D}
+  #busca::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  #busca:focus{border-color:var(--verde-600);outline:none;box-shadow:0 0 0 3px rgba(20,102,63,.15)}
+  #limpar-busca{
+    position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border:0;border-radius:10px;background:transparent;
+    color:var(--muted);font-size:22px;line-height:1;display:none;
+  }
+  .searchbox.tem-texto #limpar-busca{display:block}
+
+  /* ---------- filtros ---------- */
+  .filtros{
+    background:var(--menta-2);border:1px solid var(--menta);border-radius:20px;
+    padding:18px 18px 16px;margin-top:6px;
+  }
+  .filtros .rotulo{margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--verde-700)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    min-height:42px;padding:9px 16px;border-radius:999px;
+    border:1.5px solid #CBDCC6;background:#fff;
+    color:var(--verde-700);font-size:15px;font-weight:600;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip .n{font-size:13px;font-weight:500;color:var(--muted)}
+  .chip:hover{border-color:var(--verde-600)}
+  .chip[aria-pressed="true"]{background:var(--verde-700);border-color:var(--verde-700);color:#fff}
+  .chip[aria-pressed="true"] .n{color:var(--menta)}
+  .chip.destaques[aria-pressed="true"]{background:var(--terracota);border-color:var(--terracota)}
+  .linha-resultado{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin-top:16px;
+  }
+  #resultado{margin:0;font-size:15px;color:var(--muted)}
+  #resultado strong{color:var(--verde-700);font-weight:700}
+  .ordenar{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:500}
+  .ordenar select{
+    min-height:42px;border-radius:10px;border:1.5px solid #CBDCC6;
+    background:#fff;color:var(--texto);font-family:inherit;font-size:15px;padding:6px 10px;
+  }
+
+  /* ---------- seções e cards ---------- */
+  main{padding-bottom:8px}
+  section.tema{margin-top:48px}
+  .tema-cabeca{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .tema-cabeca h2{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(28px,4.5vw,38px);font-weight:800;margin:0;line-height:1.12;color:var(--verde-800);
+  }
+  .tema-cabeca .conta{
+    color:var(--verde-700);background:var(--menta);font-size:13.5px;font-weight:700;
+    padding:5px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .tema-cabeca::after{content:"";flex:1;height:1px;background:var(--linha);min-width:32px}
+
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(min-width:640px){.grade{grid-template-columns:repeat(3,1fr);gap:20px}}
+  @media(min-width:980px){.grade{grid-template-columns:repeat(4,1fr)}}
+
+  .card{
+    background:#fff;border:1px solid #E7EDE0;border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 6px 22px rgba(10,46,31,.07);
+  }
+  .thumb{position:relative;display:block;aspect-ratio:3/4;background:var(--menta);overflow:hidden}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+  .thumb .play{
+    position:absolute;left:10px;bottom:10px;width:40px;height:40px;border-radius:50%;
+    background:rgba(6,35,26,.75);border:1.5px solid rgba(255,255,255,.6);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thumb .play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+  .selo{
+    position:absolute;top:10px;left:10px;
+    background:var(--terracota);color:#fff;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    padding:5px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.22);
+  }
+  .capa-simples{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+    padding:52px 16px 18px;background:linear-gradient(165deg,var(--verde-700) 0%,var(--verde-900) 80%);
+  }
+  .capa-simples .ct{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:21px;font-weight:700;line-height:1.25;color:#fff;
+    display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .capa-simples .ch{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--menta-viva)}
+  .corpo{padding:16px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card-tema{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde-600)}
+  .card-titulo{
+    margin:0;font-family:"Playfair Display",Georgia,serif;
+    font-size:18.5px;font-weight:700;line-height:1.3;color:var(--verde-800);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    min-height:calc(18.5px*1.3*3);
+  }
+  .card-meta{margin:0;font-size:13.5px;color:var(--muted)}
+  .acoes{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+  .btn-assistir{
+    flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--verde-700);color:#fff;font-weight:600;font-size:15px;
+    border-radius:10px;text-decoration:none;padding:9px 10px;text-align:center;
+  }
+  .btn-assistir:hover{background:var(--verde-600)}
+  .btn-assistir svg{width:13px;height:13px;fill:#fff;flex:none}
+  .btn-copiar{
+    width:46px;min-height:46px;flex:none;border-radius:10px;
+    border:1.5px solid #CBDCC6;background:#fff;color:var(--verde-700);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .btn-copiar:hover{border-color:var(--verde-600);background:var(--menta-2)}
+  .btn-copiar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+  .ver-todos{
+    margin:22px auto 0;display:flex;min-height:48px;padding:11px 26px;
+    border-radius:999px;border:1.5px solid var(--verde-700);background:#fff;
+    color:var(--verde-700);font-size:15.5px;font-weight:600;align-items:center;
+  }
+  .ver-todos:hover{background:var(--menta-2)}
+
+  .vazio{
+    margin-top:48px;text-align:center;padding:48px 20px;background:#fff;
+    border:1.5px dashed #CBDCC6;border-radius:var(--radius);color:var(--muted);
+  }
+  .vazio p{margin:0 0 6px;font-size:20px;color:var(--verde-800);font-weight:700;font-family:"Playfair Display",Georgia,serif}
+  .vazio .dica{font-size:15px;font-weight:400;color:var(--muted);font-family:"Inter",sans-serif}
+  .vazio button{
+    margin-top:18px;min-height:46px;padding:11px 22px;border-radius:10px;
+    border:0;background:var(--verde-700);color:#fff;font-weight:600;font-size:15px;
+  }
+
+  /* ---------- respostas rápidas ---------- */
+  .rapidas{
+    margin:64px 0 72px;background:#fff;border:1px solid #E7EDE0;border-radius:20px;
+    box-shadow:0 6px 22px rgba(10,46,31,.07);padding:30px 28px 14px;
+  }
+  .rapidas .eyebrow{color:var(--verde-600);margin-bottom:10px}
+  .rapidas h2{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(27px,4.5vw,36px);margin:0 0 10px;font-weight:800;color:var(--verde-800);line-height:1.15;
+  }
+  .rapidas .intro{margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.6;max-width:680px}
+  .rapida{
+    display:flex;align-items:center;gap:16px;padding:15px 0;border-top:1px solid #E7EDE0;
+  }
+  .rapida .txt{flex:1;min-width:0}
+  .rapida .rt{font-weight:700;font-size:15.5px;color:var(--verde-800)}
+  .rapida .rf{color:var(--muted);font-size:14.5px;line-height:1.5;overflow-wrap:anywhere;margin-top:2px}
+  .rapida button{
+    flex:none;min-height:44px;padding:9px 18px;border-radius:10px;
+    border:1.5px solid var(--verde-700);background:#fff;color:var(--verde-700);
+    font-weight:600;font-size:14.5px;
+  }
+  .rapida button:hover{background:var(--verde-700);color:#fff}
+  @media(max-width:560px){
+    .rapidas{padding:24px 18px 10px}
+    .rapida{align-items:flex-start}
+    .rapida button{padding:9px 13px}
+    .hero-inner{padding:40px 20px 38px}
+    .filtros{padding:16px 14px 14px}
+  }
+
+  /* ---------- rodapé do site ---------- */
+  footer{background:var(--verde-900);color:#DCE9DC}
+  .footer-inner{max-width:1180px;margin:0 auto;padding:52px 20px 34px}
+  .footer-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+  @media(max-width:720px){.footer-cols{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.footer-cols{grid-template-columns:1fr}}
+  footer .logo{font-size:25px;color:#fff}
+  .footer-desc{margin:16px 0 12px;font-size:15px;line-height:1.6;color:#B9D2BC;max-width:340px}
+  .hashtags{margin:0;font-size:14.5px;font-weight:600;color:var(--menta-viva);line-height:1.7}
+  footer h3{margin:4px 0 16px;font-size:15px;font-weight:700;color:#fff}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px}
+  footer ul a{color:#C4D8C6;text-decoration:none}
+  footer ul a:hover{color:var(--menta-viva)}
+  footer ul span{color:#C4D8C6}
+  .footer-nota{
+    margin-top:40px;padding-top:22px;border-top:1px solid rgba(143,227,168,.22);
+    font-size:13.5px;line-height:1.65;color:#9DB8A2;max-width:820px;
+  }
+  .footer-nota p{margin:0 0 8px}
+
+  #toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);z-index:60;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--verde-700);color:#fff;font-weight:600;font-size:15px;
+    padding:13px 24px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease;box-shadow:0 12px 32px rgba(6,35,26,.35);
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  #toast.mostrar{opacity:1;transform:translate(-50%,0)}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #toast{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="https://www.canalrenal.com.br/">Canal <span class="renal">Renal</span></a>
+    <nav class="site-nav" aria-label="Menu do site">
+      <a href="https://www.canalrenal.com.br/">Minha história</a>
+      <a href="https://www.canalrenal.com.br/">E-books</a>
+      <a href="https://www.canalrenal.com.br/">Camisetas</a>
+      <a href="#" aria-current="page">Vídeos</a>
+    </nav>
+    <a class="cta-whats" href="https://www.canalrenal.com.br/">Grupo no WhatsApp</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Marcel Zanetti · @canalrenal</p>
+    <h1>Ache o vídeo<br>pela sua <span class="italico">dúvida.</span></h1>
+    <p class="sub">Todos os vídeos do Canal Renal, separados por tema. Busque uma palavra — <strong>potássio, fístula, peso seco, reuso</strong> — e toque em <strong>Assistir</strong> para ver no Instagram.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">270</div><div class="rot">Vídeos catalogados</div></div>
+      <div class="stat"><div class="num">9</div><div class="rot">Temas</div></div>
+      <div class="stat"><div class="num">26 <em>anos</em></div><div class="rot">De hemodiálise</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="searchbox" id="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="busca" type="search" placeholder="Buscar… ex.: carambola" aria-label="Buscar nos vídeos" autocomplete="off">
+      <button id="limpar-busca" type="button" aria-label="Limpar busca">×</button>
+    </div>
+  </div>
+
+  <div class="filtros">
+    <p class="rotulo">Filtrar por tema</p>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+    <div class="linha-resultado">
+      <p id="resultado" aria-live="polite"></p>
+      <label class="ordenar">Ordenar
+        <select id="ordenar" aria-label="Ordenar vídeos">
+          <option value="vistos">Mais vistos</option>
+          <option value="recentes">Mais recentes</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <main id="catalogo"></main>
+
+  <section class="rapidas" aria-labelledby="rapidas-titulo">
+    <p class="eyebrow">Para o grupo de pacientes</p>
+    <h2 id="rapidas-titulo">Respostas rápidas para o grupo</h2>
+    <p class="intro">Dúvida que se repete não precisa de explicação nova: copie a frase com o link do vídeo e cole no grupo. A pessoa assiste no Instagram, onde pode curtir, comentar e compartilhar.</p>
+    <div id="rapidas-lista"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div>
+        <span class="logo">Canal <span class="renal">Renal</span></span>
+        <p class="footer-desc">Marcel Zanetti, paciente renal há 26 anos.</p>
+        <p class="hashtags">#hemodialise #doencarenal #drc #renal #irc</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="https://www.canalrenal.com.br/">História</a></li>
+          <li><a href="https://www.canalrenal.com.br/">E-books</a></li>
+          <li><a href="https://www.canalrenal.com.br/">Camisetas</a></li>
+          <li><a href="#" aria-current="page">Vídeos</a></li>
+          <li><a href="https://www.canalrenal.com.br/">Grupo de pacientes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Redes · @canalrenal</h3>
+        <ul>
+          <li><span>Instagram</span></li>
+          <li><span>TikTok</span></li>
+          <li><span>YouTube</span></li>
+          <li><span>Facebook</span></li>
+          <li><span>Grupo no WhatsApp</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-nota">
+      <p>Catálogo com os 270 reels publicados de 24/07/2024 a 31/12/2026, organizados por tema a partir da legenda de cada vídeo. As visualizações são as de 31/12/2026 e mudam com o tempo. Os vídeos com selo de destaque são os mais indicados de cada tema para responder dúvida.</p>
+      <p>Conteúdo educacional, feito por um paciente renal a partir da experiência de 26 anos de hemodiálise. Não substitui a orientação da sua equipe de saúde — decisão sobre tratamento é sempre com o seu médico.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var DADOS = [{"tema": "Potássio e alimentação", "videos": [{"t": "O problema é que muitos pacientes só começam a querer entender a hemodiálise… depois que alg…", "d": "11/05/2026", "v": 27706, "u": "https://www.instagram.com/reel/DYOHyIog_Fs/", "c": "DYOHyIog_Fs", "s": 1}, {"t": "Somos mais de 173 mil pacientes em diálise, mas quantos realmente lutam uns pelos outros? 💔", "d": "20/09/2026", "v": 11705, "u": "https://www.instagram.com/reel/DdhparxAgXh/", "c": "DdhparxAgXh", "s": 1}, {"t": "Dos dias pós cirúrgicos foi o melhor dia sem muita dor, consegui comer pela primeira vez, a…", "d": "12/06/2026", "v": 11694, "u": "https://www.instagram.com/reel/DZfGFEjuYGl/", "c": "DZfGFEjuYGl", "s": 1}, {"t": "A discussão aqui não é sobre o lanche e sim sobre a qualidade do seu tratamento seja SUS ou…", "d": "27/04/2026", "v": 9052, "u": "https://www.instagram.com/reel/DXoZqQfAHvR/", "c": "DXoZqQfAHvR", "s": 0}, {"t": "O problema não está em que você come e sim na frequência link para material de apoio nos sto…", "d": "24/05/2026", "v": 9044, "u": "https://www.instagram.com/reel/DYvNIzRABI4/", "c": "DYvNIzRABI4", "s": 0}, {"t": "Hoje é o dia D considerado o dia da hemodiálise e o tema desse ano: “vida além da hemodiális…", "d": "27/08/2026", "v": 5809, "u": "https://www.instagram.com/reel/DcifeIVAW58/", "c": "DcifeIVAW58", "s": 0}, {"t": "Isso vai muito além do lanche, é sobre melhorias, qualidade é humanizada no tratamento de he…", "d": "21/09/2026", "v": 5608, "u": "https://www.instagram.com/reel/DdjoCfbgcLM/", "c": "DdjoCfbgcLM", "s": 0}, {"t": "Ainda existe alguns outros fatores como por exemplo o organismo sentir a quantidade de sangu…", "d": "28/06/2026", "v": 5437, "u": "https://www.instagram.com/reel/DaJJJjlgJcK/", "c": "DaJJJjlgJcK", "s": 0}, {"t": "Quanto mais pesada a refeição, maior o trabalho do organismo para fazer a digestão.", "d": "10/05/2026", "v": 5203, "u": "https://www.instagram.com/reel/DYKuXzsJwtG/", "c": "DYKuXzsJwtG", "s": 0}, {"t": "Você sabe o conceito de peso seco!? Assista esse vídeo e entenda de maneira fácil esse conce…", "d": "29/04/2026", "v": 4622, "u": "https://www.instagram.com/reel/DXvPcKEgSoU/", "c": "DXvPcKEgSoU", "s": 0}, {"t": "Se tem alguma doença renal esse vídeo é pra você!", "d": "24/07/2024", "v": 4504, "u": "https://www.instagram.com/reel/C9zPq4bO-Dv/", "c": "C9zPq4bO-Dv", "s": 0}, {"t": "Assista ao vídeo e entenda por que essa tampinha pode mudar a forma como você tempera sua co…", "d": "13/09/2026", "v": 4327, "u": "https://www.instagram.com/reel/DdPm2FjAh_x/", "c": "DdPm2FjAh_x", "s": 0}, {"t": "Voce sabe o que o paciente DRC pode e o que não pode comer ?", "d": "03/04/2026", "v": 3610, "u": "https://www.instagram.com/reel/DWsM08egPjo/", "c": "DWsM08egPjo", "s": 0}, {"t": "O que você acha sobre isso !? Comente e compartilhe", "d": "27/09/2025", "v": 3513, "u": "https://www.instagram.com/reel/DPIFj7cgMtW/", "c": "DPIFj7cgMtW", "s": 0}, {"t": "E aí paciente renal tem direito ou não de estacionamento prioritário!? Curta comente e compa…", "d": "26/11/2026", "v": 2908, "u": "https://www.instagram.com/reel/DgOMFynAi2i/", "c": "DgOMFynAi2i", "s": 0}, {"t": "Assista até o final e entenda!l curta compartilhe e comente!", "d": "14/09/2025", "v": 1285, "u": "https://www.instagram.com/reel/DOl329Ijy3h/", "c": "DOl329Ijy3h", "s": 0}, {"t": "Tão importante quanto a saúde física é na saúde psicológica, a proposta da comunidade é just…", "d": "02/03/2026", "v": 810, "u": "https://www.instagram.com/reel/DVZrwyrDxFa/", "c": "DVZrwyrDxFa", "s": 0}, {"t": "Curta comenta e compartilha", "d": "13/10/2025", "v": 715, "u": "https://www.instagram.com/reel/DPvwOhXAKkz/", "c": "DPvwOhXAKkz", "s": 0}, {"t": "Como eu lavo meu braço antes da sessão, e você também lava o braço? Comenta aqui em baixo", "d": "17/10/2025", "v": 654, "u": "https://www.instagram.com/reel/DP6yfANgGQX/", "c": "DP6yfANgGQX", "s": 0}, {"t": "Curta comente e compartilhe", "d": "09/12/2025", "v": 541, "u": "https://www.instagram.com/reel/DSD6pAWD_zL/", "c": "DSD6pAWD_zL", "s": 0}, {"t": "Curta comente e compartilhe", "d": "17/12/2025", "v": 536, "u": "https://www.instagram.com/reel/DSXHEyIgLSN/", "c": "DSXHEyIgLSN", "s": 0}, {"t": "Assista, curta comente e compartilhe!", "d": "28/10/2025", "v": 424, "u": "https://www.instagram.com/reel/DQXbJgZD5SO/", "c": "DQXbJgZD5SO", "s": 0}, {"t": "A fruta proibida para renal crônico seja conservador ou substitutivo!", "d": "25/07/2024", "v": 407, "u": "https://www.instagram.com/reel/C92fkbzub9b/", "c": "C92fkbzub9b", "s": 0}, {"t": "Um erro na prescrição custou a vida de uma criança de 6 anos, a culpa foi apenas da médica?…", "d": "30/11/2025", "v": 364, "u": "https://www.instagram.com/reel/DRr3KUygJMC/", "c": "DRr3KUygJMC", "s": 0}, {"t": "Sobre fluxo alto na bomba de sangue parte 1", "d": "14/12/2024", "v": 354, "u": "https://www.instagram.com/reel/DDlNMOagCPf/", "c": "DDlNMOagCPf", "s": 0}, {"t": "Boa noite pessoal quando eu falo que equilíbrio é tudo é sobre isso da pra comer de tudo um…", "d": "31/07/2024", "v": 330, "u": "https://www.instagram.com/reel/C-HCaVOuKKL/", "c": "C-HCaVOuKKL", "s": 0}, {"t": "Você sabe o que é efeito \"Sanfona\"?", "d": "26/07/2024", "v": 303, "u": "https://www.instagram.com/reel/C95DKEDuLFx/", "c": "C95DKEDuLFx", "s": 0}, {"t": "Sobre a \"fruta proibida\"Carambola pode ou não pode !?", "d": "25/07/2024", "v": 298, "u": "https://www.instagram.com/reel/C92a0yMuTxB/", "c": "C92a0yMuTxB", "s": 0}, {"t": "Fluxo na bomba parte 2 curta compartilhe e comentei", "d": "15/12/2024", "v": 253, "u": "https://www.instagram.com/reel/DDnvHPMPOLS/", "c": "DDnvHPMPOLS", "s": 0}, {"t": "Sobre nutrição para IRC", "d": "26/07/2024", "v": 251, "u": "https://www.instagram.com/reel/C94i7FxOH-m/", "c": "C94i7FxOH-m", "s": 0}, {"t": "Qual a melhor dieta para paciente renal?? 🤔", "d": "28/07/2024", "v": 195, "u": "https://www.instagram.com/reel/C9-AGxtO6qB/", "c": "C9-AGxtO6qB", "s": 0}, {"t": "Alimentação x peso seco", "d": "05/06/2025", "v": 180, "u": "https://www.instagram.com/reel/DKhrpC2gvxS/", "c": "DKhrpC2gvxS", "s": 0}, {"t": "Hipertensão X perfil de sódio", "d": "20/07/2025", "v": 146, "u": "https://www.instagram.com/reel/DMWfOmwsHvE/", "c": "DMWfOmwsHvE", "s": 0}, {"t": "Comente se já aconteceu com você 👇🏻👇🏻👇🏻👇🏻", "d": "19/07/2025", "v": 106, "u": "https://www.instagram.com/reel/DMSzHMeu3Gw/", "c": "DMSzHMeu3Gw", "s": 0}, {"t": "Mito ou verdade !? Comenta aí qual seu fluxo 👇🏻👇🏻👇🏻👇🏻", "d": "19/07/2025", "v": 104, "u": "https://www.instagram.com/reel/DMSzWpLuGjj/", "c": "DMSzWpLuGjj", "s": 0}, {"t": "Bicarbonato de sódio e seus benefícios", "d": "15/07/2025", "v": 58, "u": "https://www.instagram.com/reel/DMIY6gouDbA/", "c": "DMIY6gouDbA", "s": 0}]}, {"tema": "Peso seco, líquido e sintomas na sessão", "videos": [{"t": "Se você anda passando mal, entender isso pode fazer a diferença!", "d": "09/04/2026", "v": 33852, "u": "https://www.instagram.com/reel/DW7mdlsgOcD/", "c": "DW7mdlsgOcD", "s": 1}, {"t": "Você perdeu os rins porque não bebia água? Será?", "d": "31/03/2026", "v": 27598, "u": "https://www.instagram.com/reel/DWjdnXzAKYQ/", "c": "DWjdnXzAKYQ", "s": 1}, {"t": "Você sabe porque muitos pacientes sentem câimbra? Entender esse processo pode fazer você dei…", "d": "06/05/2026", "v": 11762, "u": "https://www.instagram.com/reel/DYBNyLKA9Ui/", "c": "DYBNyLKA9Ui", "s": 1}, {"t": "Na segunda-feira, cheguei para a hemodiálise com 4 kg a mais. O peso na balança foi grande.…", "d": "25/08/2026", "v": 10508, "u": "https://www.instagram.com/reel/DceVMjcAM3J/", "c": "DceVMjcAM3J", "s": 0}, {"t": "Eu entendo, aliás como entendo, estou no mesmo barco que o seu por 25 anos, e controlar o eq…", "d": "27/05/2026", "v": 10311, "u": "https://www.instagram.com/reel/DY3ZTBBgKLI/", "c": "DY3ZTBBgKLI", "s": 0}, {"t": "Além do que já foi falado, existem fatores “invisíveis” que também influenciam muito a dor d…", "d": "09/05/2026", "v": 8749, "u": "https://www.instagram.com/reel/DYIf7bYApfl/", "c": "DYIf7bYApfl", "s": 0}, {"t": "Uma das perguntas que mais recebo é como controlar a sede?", "d": "24/04/2026", "v": 7770, "u": "https://www.instagram.com/reel/DXgri0ygCD5/", "c": "DXgri0ygCD5", "s": 0}, {"t": "Na hemodiálise criou se um mito que é normal ter dores de cabeça forte (cefaleia) no tratame…", "d": "08/05/2026", "v": 5602, "u": "https://www.instagram.com/reel/DYEtVNsOaDo/", "c": "DYEtVNsOaDo", "s": 0}, {"t": "Ajustando peso seco com bioimpendacia, mas como faz quando o paciente tem próteses metálicas…", "d": "17/12/2026", "v": 2645, "u": "https://www.instagram.com/reel/DhDoF2kASCb/", "c": "DhDoF2kASCb", "s": 0}, {"t": "Boa tarde pessoal muito além do KT/v é preciso entender outros parâmetros que envolvem a qua…", "d": "17/07/2026", "v": 2558, "u": "https://www.instagram.com/reel/Da5k8FHgVSA/", "c": "Da5k8FHgVSA", "s": 0}, {"t": "Você está sentindo do muita sede? Esse vídeo pode te ajudar", "d": "08/02/2026", "v": 758, "u": "https://www.instagram.com/reel/DUgETb3APr_/", "c": "DUgETb3APr_", "s": 0}, {"t": "Paciente renal é proibido de beber água...", "d": "02/09/2025", "v": 447, "u": "https://www.instagram.com/reel/DOHNy4VDyaF/", "c": "DOHNy4VDyaF", "s": 0}]}, {"tema": "Fístula e acesso vascular", "videos": [{"t": "Qualquer dúvida consulte seu médico!", "d": "11/04/2026", "v": 13117, "u": "https://www.instagram.com/reel/DXBFKgmAFv5/", "c": "DXBFKgmAFv5", "s": 1}, {"t": "A lavagem correta do braço ajuda a previnir que micro-organismos presentes em nossa pele pos…", "d": "06/06/2026", "v": 12367, "u": "https://www.instagram.com/reel/DZP65vSAB7B/", "c": "DZP65vSAB7B", "s": 1}, {"t": "O uso do sabonete a base de clorexidina a 2% ajuda a eliminar bactérias comuns na nossa pele…", "d": "06/06/2026", "v": 9743, "u": "https://www.instagram.com/reel/DZRMkkkA2zB/", "c": "DZRMkkkA2zB", "s": 1}, {"t": "Seu acesso vascular é mais do que uma maneira de realizar a hemodiálise. Ele influencia dire…", "d": "28/11/2026", "v": 7211, "u": "https://www.instagram.com/reel/DgTM-74AXim/", "c": "DgTM-74AXim", "s": 0}, {"t": "Composição da pomada:", "d": "23/09/2026", "v": 5017, "u": "https://www.instagram.com/reel/DdoE2TJAnPj/", "c": "DdoE2TJAnPj", "s": 0}, {"t": "Você tem dificuldade de abrir ampola? Assista esse vídeo!", "d": "12/07/2026", "v": 4924, "u": "https://www.instagram.com/reel/Dasxmn0uchv/", "c": "Dasxmn0uchv", "s": 0}, {"t": "3 dicas pra quem está chegando agora na diálise 👇", "d": "15/12/2026", "v": 3210, "u": "https://www.instagram.com/reel/Dg9EyYZBcrw/", "c": "Dg9EyYZBcrw", "s": 0}, {"t": "Ao dialisar pela fístula a qualidade do tratamento evolui muito e principalmente os riscos s…", "d": "04/04/2026", "v": 3068, "u": "https://www.instagram.com/reel/DWtn7ObgKOn/", "c": "DWtn7ObgKOn", "s": 0}, {"t": "Se você tem fístula arterovenosa (FAV) você precisa ficar atento e saber diferenciar uma fis…", "d": "22/04/2026", "v": 3042, "u": "https://www.instagram.com/reel/DXc3fqDgB0W/", "c": "DXc3fqDgB0W", "s": 0}, {"t": "Já imaginou um a agulha flexível?", "d": "26/02/2026", "v": 1103, "u": "https://www.instagram.com/reel/DVPd4GfAA4v/", "c": "DVPd4GfAA4v", "s": 0}, {"t": "Pomada anestésica para as primeiras punções", "d": "08/10/2025", "v": 1044, "u": "https://www.instagram.com/reel/DPkZN8ZAAC1/", "c": "DPkZN8ZAAC1", "s": 0}, {"t": "Inclusive algumas clínicas fornecem pomadas anestésicas com a composição bem parecida com es…", "d": "10/10/2025", "v": 711, "u": "https://www.instagram.com/reel/DPn-JQaALHo/", "c": "DPn-JQaALHo", "s": 0}, {"t": "Sobre caroços de fístula tem como diminuir !?", "d": "25/07/2024", "v": 522, "u": "https://www.instagram.com/reel/C92maCgub0n/", "c": "C92maCgub0n", "s": 0}, {"t": "Se sua fístula já vazou alguma vez, pega essa dica que ela pode te salvar!", "d": "12/01/2025", "v": 408, "u": "https://www.instagram.com/reel/DEvrG4UvODe/", "c": "DEvrG4UvODe", "s": 0}, {"t": "⚠️ Usar o braço da fístula? ⚠️", "d": "24/07/2025", "v": 385, "u": "https://www.instagram.com/reel/DMf9CocufUv/", "c": "DMf9CocufUv", "s": 0}, {"t": "Sobrecarga cardíaca, fístula e fluxo", "d": "20/10/2024", "v": 234, "u": "https://www.instagram.com/reel/DBWct3juDRf/", "c": "DBWct3juDRf", "s": 0}, {"t": "Fístula vazar durante a sessão", "d": "15/07/2025", "v": 216, "u": "https://www.instagram.com/reel/DMIYDkkOSQD/", "c": "DMIYDkkOSQD", "s": 0}, {"t": "Fístula arterovenosa - caroços", "d": "15/07/2025", "v": 162, "u": "https://www.instagram.com/reel/DMIYkMGuaxS/", "c": "DMIYkMGuaxS", "s": 0}]}, {"tema": "Medicamentos e exames", "videos": [{"t": "Esse medicamento é essencial para manter sua qualidade óssea boa!", "d": "08/04/2026", "v": 104422, "u": "https://www.instagram.com/reel/DW5DU-XgA5Z/", "c": "DW5DU-XgA5Z", "s": 1}, {"t": "Pouco se fala sobre a doença do alumínio, a médio e longo prazo a doença pode surgir e traze…", "d": "16/05/2026", "v": 12777, "u": "https://www.instagram.com/reel/DYakBQ5gm_e/", "c": "DYakBQ5gm_e", "s": 1}, {"t": "Muitas vezes os pacientes renais não entendem a real importância de manter as taxas de fósfo…", "d": "18/05/2026", "v": 12721, "u": "https://www.instagram.com/reel/DYgGHx1AxDP/", "c": "DYgGHx1AxDP", "s": 1}, {"t": "Você sabe se o seu peso seco está realmente ajustado? 🤔", "d": "12/12/2026", "v": 10779, "u": "https://www.instagram.com/reel/Dg2_1mpAgtf/", "c": "Dg2_1mpAgtf", "s": 0}, {"t": "A dor óssea não tem nada a ver com a temperatura e sim pode indicar um problema comum dentro…", "d": "31/05/2026", "v": 8611, "u": "https://www.instagram.com/reel/DZBtQPJAUMc/", "c": "DZBtQPJAUMc", "s": 0}, {"t": "Você conhece todos os seus direitos durante a hemodiálise?", "d": "14/07/2026", "v": 5338, "u": "https://www.instagram.com/reel/Dayo96sAD8w/", "c": "Dayo96sAD8w", "s": 0}, {"t": "Muita gente não sabe que pacientes renais têm recomendações específicas de vacinação e que a…", "d": "16/07/2026", "v": 5115, "u": "https://www.instagram.com/reel/Da36wIEJ2jG/", "c": "Da36wIEJ2jG", "s": 0}, {"t": "Existe um termo usado para \"pesar\" eletrólitos entre outras coisas que compõe nosso organism…", "d": "06/04/2026", "v": 4835, "u": "https://www.instagram.com/reel/DWydUxLgNtr/", "c": "DWydUxLgNtr", "s": 0}, {"t": "A verdade é que praticamente toda comida de verdade possui fósforo. O problema não é consumi…", "d": "18/07/2026", "v": 4728, "u": "https://www.instagram.com/reel/Da8jPeMAx2K/", "c": "Da8jPeMAx2K", "s": 0}, {"t": "Nem todo paciente renal precisa de suplemento.", "d": "22/07/2026", "v": 4678, "u": "https://www.instagram.com/reel/DbHYvSjgycv/", "c": "DbHYvSjgycv", "s": 0}, {"t": "A vitamina C vai muito além de apenas imunomodulador.", "d": "17/04/2026", "v": 4031, "u": "https://www.instagram.com/reel/DXOe3wdjr9Q/", "c": "DXOe3wdjr9Q", "s": 0}, {"t": "Suplementos, chá e curas milagrosas, tudo isso pode estar acelerado a perda da sua função e…", "d": "30/05/2026", "v": 3721, "u": "https://www.instagram.com/reel/DY-59hhg7pX/", "c": "DY-59hhg7pX", "s": 0}, {"t": "Qualquer medicamento subcut é desenvolvido para ser absorvido lentamente pelo tecido subcutâ…", "d": "30/03/2026", "v": 3515, "u": "https://www.instagram.com/reel/DWgTDqZAEiW/", "c": "DWgTDqZAEiW", "s": 0}, {"t": "Ósseodistrofia quando não tratada causa inúmeros problemas, dor óssea, calcificação, deformi…", "d": "01/04/2026", "v": 3254, "u": "https://www.instagram.com/reel/DWlvZqGgDwQ/", "c": "DWlvZqGgDwQ", "s": 0}, {"t": "Você acha que o único problema é o PTH alto?", "d": "19/07/2026", "v": 3073, "u": "https://www.instagram.com/reel/Da-bNuCOtsI/", "c": "Da-bNuCOtsI", "s": 0}, {"t": "Porque as vezes o sevelamer parece não fazer efeito?", "d": "04/04/2026", "v": 2968, "u": "https://www.instagram.com/reel/DWuc-ByD2af/", "c": "DWuc-ByD2af", "s": 0}, {"t": "Mounjaro (tirzepatida) na DRC o que você precisa saber!", "d": "10/07/2026", "v": 2670, "u": "https://www.instagram.com/reel/DanAx0aAw7E/", "c": "DanAx0aAw7E", "s": 0}, {"t": "Creatina é um excelente suplemento mas antes de começar a fazer o uso converse com seu médic…", "d": "02/04/2026", "v": 1494, "u": "https://www.instagram.com/reel/DWovDchAJhl/", "c": "DWovDchAJhl", "s": 0}, {"t": "Fósforo alto = PTH alto você sabe porque !?", "d": "22/03/2025", "v": 781, "u": "https://www.instagram.com/reel/DHg2WqEui2D/", "c": "DHg2WqEui2D", "s": 0}, {"t": "Medicamentos fotossensíveis, e Noripurum, entenda!", "d": "13/02/2026", "v": 709, "u": "https://www.instagram.com/reel/DUuIEuFgHJb/", "c": "DUuIEuFgHJb", "s": 0}, {"t": "Só rê efetividade da eritropoetina 1ml", "d": "28/11/2024", "v": 532, "u": "https://www.instagram.com/reel/DC7-71ouHZD/", "c": "DC7-71ouHZD", "s": 0}, {"t": "Sobre PTH e suas consequências quando tratado de maneira correta!", "d": "23/10/2024", "v": 446, "u": "https://www.instagram.com/reel/DBfBE8zOqSu/", "c": "DBfBE8zOqSu", "s": 0}, {"t": "Se você tem o FÓSFORO ALTO E O PTH ALTO não tome carbonato de cálcio.", "d": "07/12/2025", "v": 382, "u": "https://www.instagram.com/reel/DR-TPJgj3fX/", "c": "DR-TPJgj3fX", "s": 0}, {"t": "Sobre armazenamento de medicamentos! 💉", "d": "10/02/2025", "v": 315, "u": "https://www.instagram.com/reel/DF5mtZFPOx4/", "c": "DF5mtZFPOx4", "s": 0}, {"t": "TRATAMENTO DE PTH", "d": "29/04/2025", "v": 277, "u": "https://www.instagram.com/reel/DJDCGUfvuNo/", "c": "DJDCGUfvuNo", "s": 0}, {"t": "Breve sobe PTH 🦴", "d": "18/10/2024", "v": 265, "u": "https://www.instagram.com/reel/DBR4uEXhRDP/", "c": "DBR4uEXhRDP", "s": 0}, {"t": "Dores ósseas por PTH", "d": "19/07/2025", "v": 221, "u": "https://www.instagram.com/reel/DMSxFONOM9f/", "c": "DMSxFONOM9f", "s": 0}, {"t": "Voce já tomou medicamento pra verme!?", "d": "06/05/2025", "v": 213, "u": "https://www.instagram.com/reel/DJVi3AAOoMq/", "c": "DJVi3AAOoMq", "s": 0}, {"t": "Doença mineral óssea por intoxicação por alumínio", "d": "24/10/2024", "v": 183, "u": "https://www.instagram.com/reel/DBhKesHyXlB/", "c": "DBhKesHyXlB", "s": 0}, {"t": "Reposição de vitaminas após diálise", "d": "28/04/2025", "v": 177, "u": "https://www.instagram.com/reel/DI_5ubZghYK/", "c": "DI_5ubZghYK", "s": 0}, {"t": "ZEMPLAR X CALCITRIOL", "d": "22/07/2025", "v": 175, "u": "https://www.instagram.com/reel/DMbR9NTOjYd/", "c": "DMbR9NTOjYd", "s": 0}, {"t": "Sobre eritropoetina aplicação SC (subcutânea)", "d": "14/05/2025", "v": 170, "u": "https://www.instagram.com/reel/DJqFG9nA0p4/", "c": "DJqFG9nA0p4", "s": 0}, {"t": "Usar Eritropoetina com outras finalidades!", "d": "20/07/2025", "v": 166, "u": "https://www.instagram.com/reel/DMWez4nspgr/", "c": "DMWez4nspgr", "s": 0}, {"t": "Vacina X painel parte 2", "d": "15/07/2025", "v": 84, "u": "https://www.instagram.com/reel/DMIZiyyOWiG/", "c": "DMIZiyyOWiG", "s": 0}, {"t": "Antibióticos 3x na semana", "d": "07/07/2025", "v": 80, "u": "https://www.instagram.com/reel/DL03BYLszDm/", "c": "DL03BYLszDm", "s": 0}, {"t": "Vacina baixar painel?", "d": "15/07/2025", "v": 68, "u": "https://www.instagram.com/reel/DMIX9EYOk_B/", "c": "DMIX9EYOk_B", "s": 0}, {"t": "Vacina X painel", "d": "15/07/2025", "v": 64, "u": "https://www.instagram.com/reel/DMIYXBMODsN/", "c": "DMIYXBMODsN", "s": 0}]}, {"tema": "Reuso do capilar", "videos": [{"t": "O paciente renal, mais do que ter compromisso com sua saúde precisa ter o compromisso com si…", "d": "30/10/2026", "v": 13314, "u": "https://www.instagram.com/reel/DfHMzdNADqS/", "c": "DfHMzdNADqS", "s": 1}, {"t": "Hoje um Caio qualquer resolveu dizer que se tem fiscalização o reuso precisa continuar! Em m…", "d": "23/11/2026", "v": 11836, "u": "https://www.instagram.com/reel/DgG0g1ZADlI/", "c": "DgG0g1ZADlI", "s": 1}, {"t": "Seu capilar é high-flux ou low-flux?", "d": "05/05/2026", "v": 11132, "u": "https://www.instagram.com/reel/DX84yeLgGtn/", "c": "DX84yeLgGtn", "s": 1}, {"t": "Entender as diferenças de capilares e tipo de tratamento pode fazer a diferença na qualidade…", "d": "28/04/2026", "v": 8583, "u": "https://www.instagram.com/reel/DXrOd-LALWJ/", "c": "DXrOd-LALWJ", "s": 0}, {"t": "Minha opinião sobre porque o reuso deve ser prioridade antes de qualquer coisa e você concor…", "d": "03/11/2026", "v": 7998, "u": "https://www.instagram.com/reel/DfTWhhFgWx1/", "c": "DfTWhhFgWx1", "s": 0}, {"t": "DESABAFO!", "d": "09/11/2026", "v": 7589, "u": "https://www.instagram.com/reel/DfiO9z-AlU0/", "c": "DfiO9z-AlU0", "s": 0}, {"t": "Precisamos falar do fim do reuso, isso significa VIDA para o paciente 💚 se você é a favor do…", "d": "30/12/2026", "v": 7559, "u": "https://www.instagram.com/reel/DhkZSncAbe-/", "c": "DhkZSncAbe-", "s": 0}, {"t": "A prática do reuso é permitida, desde que siga alguns critérios!", "d": "13/05/2026", "v": 7178, "u": "https://www.instagram.com/reel/DYRjxncgSt6/", "c": "DYRjxncgSt6", "s": 0}, {"t": "Por isso a importância do capilar ter membranas de qualidade, esse fator pode interferir dir…", "d": "26/09/2026", "v": 5948, "u": "https://www.instagram.com/reel/DdxGSa_A4ll/", "c": "DdxGSa_A4ll", "s": 0}, {"t": "🚨 QUEDA DE CABELO NA HEMODIÁLISE: O QUE PODE ESTAR ACONTECENDO?", "d": "20/11/2026", "v": 4035, "u": "https://www.instagram.com/reel/Df9hQXGh2dJ/", "c": "Df9hQXGh2dJ", "s": 0}, {"t": "Eu não quero ser o próximo! Precisamos cobrar o fim do reuso!", "d": "04/11/2026", "v": 1998, "u": "https://www.instagram.com/reel/DfUuTlUpWkL/", "c": "DfUuTlUpWkL", "s": 0}, {"t": "Você faz a conferência do seu capilar ?", "d": "01/09/2025", "v": 522, "u": "https://www.instagram.com/reel/DOFGGvZjzPM/", "c": "DOFGGvZjzPM", "s": 0}, {"t": "No vídeo que eu comentei ela estava explicando todo o processo do reuso de capilares.", "d": "30/08/2025", "v": 506, "u": "https://www.instagram.com/reel/DN_V62Gj8GP/", "c": "DN_V62Gj8GP", "s": 0}, {"t": "KTV parte 2", "d": "05/06/2025", "v": 450, "u": "https://www.instagram.com/reel/DKhrEQFg971/", "c": "DKhrEQFg971", "s": 0}, {"t": "KTV você sabe o que é? Pra que serve? E como verificar?", "d": "02/06/2025", "v": 408, "u": "https://www.instagram.com/reel/DKbCJtjsFgP/", "c": "DKbCJtjsFgP", "s": 0}, {"t": "Com ou sem priming!m 🤔", "d": "18/10/2024", "v": 386, "u": "https://www.instagram.com/reel/DBQpCbmRWwa/", "c": "DBQpCbmRWwa", "s": 0}, {"t": "KTV ruim", "d": "30/06/2025", "v": 321, "u": "https://www.instagram.com/reel/DLhXHSggCSb/", "c": "DLhXHSggCSb", "s": 0}, {"t": "Sobre rompimento da fibra capilar", "d": "20/07/2025", "v": 129, "u": "https://www.instagram.com/reel/DMWfCZNsMbY/", "c": "DMWfCZNsMbY", "s": 0}]}, {"tema": "Fila, transplante e doação de órgãos", "videos": [{"t": "O Ministério da Saúde não respondeu. E a gente continua esperando. 🤡", "d": "16/12/2026", "v": 9971, "u": "https://www.instagram.com/reel/DhAXy8WgiaU/", "c": "DhAXy8WgiaU", "s": 1}, {"t": "Transplante não falha só por compatibilidade.", "d": "03/05/2026", "v": 9429, "u": "https://www.instagram.com/reel/DX5BHcDAM0r/", "c": "DX5BHcDAM0r", "s": 1}, {"t": "Eu sei que as pessoas não fazem por mal porém ainda sim é uma situação no mínimo constranged…", "d": "02/06/2026", "v": 6190, "u": "https://www.instagram.com/reel/DZGxGRxAHxh/", "c": "DZGxGRxAHxh", "s": 1}, {"t": "Um rim de porco geneticamente modificado funcionou por 271 dias no corpo de Tim Andrews — te…", "d": "06/09/2026", "v": 6049, "u": "https://www.instagram.com/reel/Dc8wJc4ghfR/", "c": "Dc8wJc4ghfR", "s": 0}, {"t": "Carbonato de cálcio em pó para reposição pós ptx.", "d": "12/12/2026", "v": 5576, "u": "https://www.instagram.com/reel/Dg2zWXGh0VQ/", "c": "Dg2zWXGh0VQ", "s": 0}, {"t": "Um SIM pode devolver o fôlego, a visão, o tempo e o futuro. 💚", "d": "02/09/2026", "v": 4999, "u": "https://www.instagram.com/reel/DcyGY-1gZOd/", "c": "DcyGY-1gZOd", "s": 0}, {"t": "Você está na fila do transplante renal e ainda não sabe o que é o RGCT?", "d": "13/07/2026", "v": 4955, "u": "https://www.instagram.com/reel/Dav7nKTgvGX/", "c": "Dav7nKTgvGX", "s": 0}, {"t": "Muita gente com doença renal se preocupa com a creatinina, o fósforo e o potássio... mas esq…", "d": "25/07/2026", "v": 4643, "u": "https://www.instagram.com/reel/DbOmXwBA3A2/", "c": "DbOmXwBA3A2", "s": 0}, {"t": "Como está sua saúde bucal? Isso pode fazer a diferença no seu transplante! Comente aqui se v…", "d": "12/04/2026", "v": 4338, "u": "https://www.instagram.com/reel/DXDWCxwgByF/", "c": "DXDWCxwgByF", "s": 0}, {"t": "Um “sim” pode terminar uma história e começar várias outras.", "d": "16/08/2026", "v": 4237, "u": "https://www.instagram.com/reel/DcH8UIfAInK/", "c": "DcH8UIfAInK", "s": 0}, {"t": "A falsa impressão de fila às vezes nos causa a impressão que estamos sendo passados pra trás…", "d": "25/04/2026", "v": 3784, "u": "https://www.instagram.com/reel/DXkUCLjD6sK/", "c": "DXkUCLjD6sK", "s": 0}, {"t": "Muitas pessoas encaram o transplante como cura, quando na verdade é um tratamento e exige mu…", "d": "22/04/2026", "v": 2935, "u": "https://www.instagram.com/reel/DXbeu76Dqx7/", "c": "DXbeu76Dqx7", "s": 0}, {"t": "2º parte do vídeo sobre cirurgia das paratireodes (PTX)", "d": "19/07/2026", "v": 2478, "u": "https://www.instagram.com/reel/Da-oqTjAMIg/", "c": "Da-oqTjAMIg", "s": 0}, {"t": "Uma ligação pode transformar anos de espera em esperança.", "d": "28/12/2026", "v": 2025, "u": "https://www.instagram.com/reel/Dhgsvh4goUK/", "c": "Dhgsvh4goUK", "s": 0}, {"t": "Enquanto você acredita em “cura milagrosa” da doença renal… tem paciente morrendo por falha…", "d": "24/03/2026", "v": 1925, "u": "https://www.instagram.com/reel/DWSaITqACOK/", "c": "DWSaITqACOK", "s": 0}, {"t": "Um SIM pode mudar a vida de muitas pessoas! 💚", "d": "03/03/2026", "v": 1859, "u": "https://www.instagram.com/reel/DVcjfBBADcS/", "c": "DVcjfBBADcS", "s": 0}, {"t": "Precisamos mudar essa realidade, ano passado cerca de 4200 famílias não autorizaram a doação…", "d": "31/12/2026", "v": 734, "u": "https://www.instagram.com/reel/Dhn4QR8g4bu/", "c": "Dhn4QR8g4bu", "s": 0}, {"t": "Alguns pontos sobre o rim biônico", "d": "22/01/2026", "v": 717, "u": "https://www.instagram.com/reel/DT1afINgJWW/", "c": "DT1afINgJWW", "s": 0}, {"t": "Rim biônico x xenotransplante", "d": "22/01/2026", "v": 690, "u": "https://www.instagram.com/reel/DT1axQrACF2/", "c": "DT1axQrACF2", "s": 0}, {"t": "Comenta aí você é doador de órgãos?", "d": "07/07/2025", "v": 591, "u": "https://www.instagram.com/reel/DL021lSs2ZS/", "c": "DL021lSs2ZS", "s": 0}, {"t": "De você é inscrito em uma central de transplantes esse vídeo é pra você! Curta compartilhe e…", "d": "06/09/2025", "v": 373, "u": "https://www.instagram.com/reel/DORSAolgM4J/", "c": "DORSAolgM4J", "s": 0}, {"t": "Sair do tratamento substitutivo sem transplante, tem como?", "d": "30/06/2025", "v": 259, "u": "https://www.instagram.com/reel/DLhV5ZAAoIj/", "c": "DLhV5ZAAoIj", "s": 0}, {"t": "Diferença entre chances maiores de transplantar e prioridade em fila ⚠️ Curta compartilhe e…", "d": "21/10/2024", "v": 235, "u": "https://www.instagram.com/reel/DBYewy6OnOH/", "c": "DBYewy6OnOH", "s": 0}, {"t": "Sobre a cirurgia da da remoção das paratireoides (ptx)", "d": "30/04/2025", "v": 206, "u": "https://www.instagram.com/reel/DJFH-uYuLnJ/", "c": "DJFH-uYuLnJ", "s": 0}]}, {"tema": "Direitos, SUS e cobrança", "videos": [{"t": "Quanto vale a vida de um paciente renal ? R$700,00 seria um valor justo pra você !?", "d": "30/09/2026", "v": 8030, "u": "https://www.instagram.com/reel/Dd7rVXUgZBw/", "c": "Dd7rVXUgZBw", "s": 1}, {"t": "21 de Setembro dia nacional da luta de pessoas com deficiência 💚♿️", "d": "21/09/2026", "v": 5913, "u": "https://www.instagram.com/reel/DdkW6QRg_z6/", "c": "DdkW6QRg_z6", "s": 1}, {"t": "A situação das clínicas pelo Brasil é preocupante, e merece atenção e fiscalização principal…", "d": "16/11/2026", "v": 4888, "u": "https://www.instagram.com/reel/Df03ti3gs7R/", "c": "Df03ti3gs7R", "s": 1}, {"t": "🚨 VAGA PARA PCD NÃO É ESTACIONAMENTO DE CONVENIÊNCIA!", "d": "03/12/2026", "v": 4010, "u": "https://www.instagram.com/reel/DgfTNfZgp_Z/", "c": "DgfTNfZgp_Z", "s": 0}, {"t": "Siga: @theus_baldan_ O melhor jeito de ajudar é seguindo o Matheus e compartilhando esse víd…", "d": "18/12/2026", "v": 3911, "u": "https://www.instagram.com/reel/DhF_CAogsEc/", "c": "DhF_CAogsEc", "s": 0}, {"t": "Existem muitos direitos básicos que são negligenciados a todos nós pacientes renais, alguns…", "d": "21/04/2026", "v": 3791, "u": "https://www.instagram.com/reel/DXaS8iCgCcc/", "c": "DXaS8iCgCcc", "s": 0}, {"t": "Não há como ganhar direitos de fato sem união e exposição!", "d": "01/12/2026", "v": 2997, "u": "https://www.instagram.com/reel/DgakDpPAmoX/", "c": "DgakDpPAmoX", "s": 0}, {"t": "Repasse ao SUS atrasado!", "d": "06/02/2025", "v": 1158, "u": "https://www.instagram.com/reel/DFvYubavN1a/", "c": "DFvYubavN1a", "s": 0}, {"t": "Vídeo sobre reajustes da tabela SUS, E a quem você da palco nada redes sociais.", "d": "20/02/2026", "v": 777, "u": "https://www.instagram.com/reel/DU-gWcIABMD/", "c": "DU-gWcIABMD", "s": 0}]}, {"tema": "Rotina de hemodiálise e tratamento", "videos": [{"t": "(sem legenda — conferir no vídeo)", "d": "10/06/2026", "v": 22781, "u": "https://www.instagram.com/reel/DZa_mdDg51M/", "c": "DZa_mdDg51M", "s": 0}, {"t": "Se isso te ajudou de alguma forma, não guarda só pra você.", "d": "19/04/2026", "v": 9349, "u": "https://www.instagram.com/reel/DXU3GNgj6Xh/", "c": "DXU3GNgj6Xh", "s": 1}, {"t": "Nós pacientes sabemos o quanto é difícil ficar 4 horas sentados 12 vezes por mês nas sessões…", "d": "15/04/2026", "v": 9022, "u": "https://www.instagram.com/reel/DXKx9OeD6D1/", "c": "DXKx9OeD6D1", "s": 1}, {"t": "Sempre digo isso: quanto mais você sabe sobre seu tratamento menos você vai sofrer!", "d": "21/06/2026", "v": 7720, "u": "https://www.instagram.com/reel/DZ2pMiig2Sf/", "c": "DZ2pMiig2Sf", "s": 1}, {"t": "A doença renal pode mudar sua vida do dia pra noite mas procure manter a calma e principalme…", "d": "24/04/2026", "v": 7165, "u": "https://www.instagram.com/reel/DXh51gvj6-X/", "c": "DXh51gvj6-X", "s": 0}, {"t": "Mudança de protocolo não precisa ser um bicho de sete cabeças.", "d": "06/12/2026", "v": 6900, "u": "https://www.instagram.com/reel/DgnQbT4JY4L/", "c": "DgnQbT4JY4L", "s": 0}, {"t": "Muda que quando a gente muda o mundo muda com a gente, s gente muda o mundo na mudança da me…", "d": "06/11/2026", "v": 6310, "u": "https://www.instagram.com/reel/DfZShNhhhtH/", "c": "DfZShNhhhtH", "s": 0}, {"t": "Paciente renal não precisa só de motivação, entendo que é importante porém precisa de inform…", "d": "14/05/2026", "v": 6126, "u": "https://www.instagram.com/reel/DYVFlq8ALKB/", "c": "DYVFlq8ALKB", "s": 0}, {"t": "Precisamos falar sobre a realidade dos pacientes renais, fora dos papéis da redação do enem…", "d": "09/11/2026", "v": 5580, "u": "https://www.instagram.com/reel/DfhEyPFgN3m/", "c": "DfhEyPFgN3m", "s": 0}, {"t": "Tem relato de paciente que me deixa indignado. Quem depende da hemodiálise precisa ser ouvid…", "d": "31/10/2026", "v": 5350, "u": "https://www.instagram.com/reel/DfLASR8gvDQ/", "c": "DfLASR8gvDQ", "s": 0}, {"t": "Espero de verdade que 2027 seja um ano muito próspero pra todos nós! 💚❤️", "d": "24/12/2026", "v": 5300, "u": "https://www.instagram.com/reel/DhWSgYdgusJ/", "c": "DhWSgYdgusJ", "s": 0}, {"t": "@caioboyfromsp esperava mais de você do que apenas me marcar em um stories, se comprometa, d…", "d": "22/11/2026", "v": 5251, "u": "https://www.instagram.com/reel/DgEVyyRAvU7/", "c": "DgEVyyRAvU7", "s": 0}, {"t": "A hemodiálise não pode parar e sua voz é importante que para que isso não aconteça!", "d": "17/11/2026", "v": 4925, "u": "https://www.instagram.com/reel/Df2_XluAmQM/", "c": "Df2_XluAmQM", "s": 0}, {"t": "O doença renal é algo que vai muito além de perder os rins!", "d": "11/11/2026", "v": 4763, "u": "https://www.instagram.com/reel/DfnveGcgEdy/", "c": "DfnveGcgEdy", "s": 0}, {"t": "Quem cuida de você está realmente preparado?", "d": "09/08/2026", "v": 4684, "u": "https://www.instagram.com/reel/Db1tTbbAp5h/", "c": "Db1tTbbAp5h", "s": 0}, {"t": "Eu não estou falando pra você não fazer e sim avaliar se vale a pena correr o risco!", "d": "04/07/2026", "v": 4592, "u": "https://www.instagram.com/reel/DaYaWETgeDd/", "c": "DaYaWETgeDd", "s": 0}, {"t": "Você já se aplicou eritropetina? Quando você se aplica dói mais ou dói menos ?", "d": "05/07/2026", "v": 4371, "u": "https://www.instagram.com/reel/Daat-JMAdKf/", "c": "Daat-JMAdKf", "s": 0}, {"t": "Nem todo frio ou tremor durante a hemodiálise deve ser atribuído ao paciente. 🩸", "d": "24/08/2026", "v": 4231, "u": "https://www.instagram.com/reel/Dca79jyAKpd/", "c": "Dca79jyAKpd", "s": 0}, {"t": "Conheço pessoas que molham e as que evitam cada pessoa tem suas particularidades e principal…", "d": "01/07/2026", "v": 4195, "u": "https://www.instagram.com/reel/DaQ-qKSAj9h/", "c": "DaQ-qKSAj9h", "s": 0}, {"t": "Talvez você esteja gastando suas energias com coisas erradas!", "d": "19/10/2026", "v": 4168, "u": "https://www.instagram.com/reel/DesoZWHAZtc/", "c": "DesoZWHAZtc", "s": 0}, {"t": "O que mais além do tempo !?", "d": "05/10/2026", "v": 4094, "u": "https://www.instagram.com/reel/DeIbJdlAtnx/", "c": "DeIbJdlAtnx", "s": 0}, {"t": "As vezes o fardo é pesado, eu sei mas desistir não pode ser uma opção!", "d": "10/11/2026", "v": 4057, "u": "https://www.instagram.com/reel/Dfkq8PxAq4O/", "c": "Dfkq8PxAq4O", "s": 0}, {"t": "…", "d": "02/07/2026", "v": 3966, "u": "https://www.instagram.com/reel/DaTzS45JCw6/", "c": "DaTzS45JCw6", "s": 0}, {"t": "A espera de quem precisa de um SIM e a difícil decisão de escolher que a vida vai continuar…", "d": "27/09/2026", "v": 3882, "u": "https://www.instagram.com/reel/DdzjWvIg22F/", "c": "DdzjWvIg22F", "s": 0}, {"t": "Se tivesse mais 5 minutos com alguém, o que você diria?.", "d": "13/08/2026", "v": 3870, "u": "https://www.instagram.com/reel/Db_-lCYAbr5/", "c": "Db_-lCYAbr5", "s": 0}, {"t": "Depois da minha cirurgia cardíaca, aconteceu uma das experiências mais surreais da minha vida.", "d": "08/08/2026", "v": 3761, "u": "https://www.instagram.com/reel/Dbyg3Yigvt3/", "c": "Dbyg3Yigvt3", "s": 0}, {"t": "Você sabia que você pode transplantar mesmo antes de entrar em um tratamento substitutivo? A…", "d": "02/05/2026", "v": 3712, "u": "https://www.instagram.com/reel/DX1223MA86c/", "c": "DX1223MA86c", "s": 0}, {"t": "Essa pergunta vai além de uma campanha, é uma reflexão individual para que cada paciente pos…", "d": "28/08/2026", "v": 3708, "u": "https://www.instagram.com/reel/Dcl_DTcAkRq/", "c": "Dcl_DTcAkRq", "s": 0}, {"t": "Não se cobre tanto e pare de viver no automático!", "d": "12/09/2026", "v": 3575, "u": "https://www.instagram.com/reel/DdL-niGAr2A/", "c": "DdL-niGAr2A", "s": 0}, {"t": "O mundo está cheio de pessoas para te desmotivar, pessoas que muitas vezes não se dão conta…", "d": "07/07/2026", "v": 3530, "u": "https://www.instagram.com/reel/Daf5JdyuIcT/", "c": "Daf5JdyuIcT", "s": 0}, {"t": "“Síndrome cardíaca renal metabólica” você sabe o que é isso!?", "d": "13/10/2026", "v": 3380, "u": "https://www.instagram.com/reel/DecsitOA8o6/", "c": "DecsitOA8o6", "s": 0}, {"t": "Eu concordo que a diálise peritonial é pouco falada muitas vezes até desconhecida pelos paci…", "d": "19/04/2026", "v": 3364, "u": "https://www.instagram.com/reel/DXUcZRYgNVN/", "c": "DXUcZRYgNVN", "s": 0}, {"t": "Você sabe quanto da função renal você tem preservado?", "d": "16/04/2026", "v": 3125, "u": "https://www.instagram.com/reel/DXMcDeYAM0x/", "c": "DXMcDeYAM0x", "s": 0}, {"t": "Fluxo alto nunca foi sinônimo de boa diálise, o fluxo deve ser personalizado caso a caso, nã…", "d": "18/04/2026", "v": 3115, "u": "https://www.instagram.com/reel/DXRvTefAJJH/", "c": "DXRvTefAJJH", "s": 0}, {"t": "A nossa vida tem que ser mais importante do que números! E eu não quero ser a próxima estatí…", "d": "09/09/2025", "v": 3031, "u": "https://www.instagram.com/reel/DOY6JYTgG3N/", "c": "DOY6JYTgG3N", "s": 0}, {"t": "O robô não opera sozinho: quem comanda são os médicos, com movimentos mais precisos. Mas o q…", "d": "08/11/2026", "v": 2993, "u": "https://www.instagram.com/reel/DfgFew7Ab-L/", "c": "DfgFew7Ab-L", "s": 0}, {"t": "É possível, parecia utopia mas tem muita gente por aí sem os dois rins, assista e entenda!", "d": "29/03/2026", "v": 2572, "u": "https://www.instagram.com/reel/DWe5pf_jxpH/", "c": "DWe5pf_jxpH", "s": 0}, {"t": "Dia 13 de março ,dia mundial do rim, um dia de conscientização sobre a importância de manter…", "d": "13/03/2025", "v": 2553, "u": "https://www.instagram.com/reel/DHJiocJv0dH/", "c": "DHJiocJv0dH", "s": 0}, {"t": "Este vídeo eu gravei faz um tempo e resolvi postar aqui pois sei que esse tipo de conteúdo a…", "d": "10/04/2026", "v": 2497, "u": "https://www.instagram.com/reel/DW9KSnjgBxc/", "c": "DW9KSnjgBxc", "s": 0}, {"t": "Você confiaria sua saúde em uma resposta da IA? Antes de responder, assista a este vídeo.👀", "d": "06/08/2026", "v": 2392, "u": "https://www.instagram.com/reel/DbtrtWCA1UE/", "c": "DbtrtWCA1UE", "s": 0}, {"t": "Tratar de um assunto sério gerando esperança para nós pacientes é inadmissível! Informações…", "d": "01/03/2026", "v": 2028, "u": "https://www.instagram.com/reel/DVXNAE3gFhS/", "c": "DVXNAE3gFhS", "s": 0}, {"t": "Está vendo aquela pessoa no espelho!?", "d": "10/09/2026", "v": 1898, "u": "https://www.instagram.com/reel/DdH4608JzhF/", "c": "DdH4608JzhF", "s": 0}, {"t": "Dia 17/09 rolou um bate-papo muito interessante com a Dra Ana Luiza médica nefrologista que…", "d": "17/09/2026", "v": 1610, "u": "https://www.instagram.com/reel/DdaMV8BAIAg/", "c": "DdaMV8BAIAg", "s": 0}, {"t": "Como é feito o teste pra ter certeza que não tem resquícios de ácido nas minhas!?", "d": "01/09/2025", "v": 1519, "u": "https://www.instagram.com/reel/DODjqzKAJ-E/", "c": "DODjqzKAJ-E", "s": 0}, {"t": "Seu tratamento é bde sua responsabilidade, entender isso pode fazer a diferença!", "d": "18/03/2026", "v": 1420, "u": "https://www.instagram.com/reel/DWDGDXFgGdU/", "c": "DWDGDXFgGdU", "s": 0}, {"t": "O vídeo é auto explicativo!", "d": "20/03/2026", "v": 1364, "u": "https://www.instagram.com/reel/DWIIrpkgOaQ/", "c": "DWIIrpkgOaQ", "s": 0}, {"t": "Parabéns a todas as mulheres principalmente para que vivem na DRC, saiba que vocês não estão…", "d": "08/03/2026", "v": 1244, "u": "https://www.instagram.com/reel/DVpGDrWj_uz/", "c": "DVpGDrWj_uz", "s": 0}, {"t": "Você tem anemia de repetição!? Se liga nessa dica!", "d": "31/05/2025", "v": 1226, "u": "https://www.instagram.com/reel/DKUtMKZgxbS/", "c": "DKUtMKZgxbS", "s": 0}, {"t": "O vídeo anterior é sobre isso! Estamos sem o básico em muitos lugares do nosso país, entidad…", "d": "25/03/2026", "v": 988, "u": "https://www.instagram.com/reel/DWUqREJj1XV/", "c": "DWUqREJj1XV", "s": 0}, {"t": "A nossas vidas estão nas mãos das profissionais da saúde!", "d": "30/08/2025", "v": 961, "u": "https://www.instagram.com/reel/DN-2L9KgEd8/", "c": "DN-2L9KgEd8", "s": 0}, {"t": "Serviço de hemodiálise nega atender que paciente sob a alegação dele estar \"internado\" na UPA", "d": "08/12/2025", "v": 721, "u": "https://www.instagram.com/reel/DSBhlmtAL6m/", "c": "DSBhlmtAL6m", "s": 0}, {"t": "Insuficiência renal da DRC", "d": "29/11/2025", "v": 710, "u": "https://www.instagram.com/reel/DRqD5RSj2L5/", "c": "DRqD5RSj2L5", "s": 0}, {"t": "A maioria das vezes a DRC é uma doença silêncio a que só apresenta sintomas em estágios mais…", "d": "11/09/2025", "v": 683, "u": "https://www.instagram.com/reel/DOeR5CGj3Hh/", "c": "DOeR5CGj3Hh", "s": 0}, {"t": "Breve explicação sobre antiinflamatório AINES E NAO AINES.", "d": "28/02/2026", "v": 664, "u": "https://www.instagram.com/reel/DVUG9R_jz0S/", "c": "DVUG9R_jz0S", "s": 0}, {"t": "Sobre expectativa de vida de um paciente renal em diálise! Vídeo gravado sábado 13/12/2025", "d": "14/12/2025", "v": 659, "u": "https://www.instagram.com/reel/DSP3a9TAEV5/", "c": "DSP3a9TAEV5", "s": 0}, {"t": "O link está na no no shop da rede vizinha corre lá! Valeu!", "d": "19/10/2025", "v": 567, "u": "https://www.instagram.com/reel/DQAA2tDgLT_/", "c": "DQAA2tDgLT_", "s": 0}, {"t": "Enamed, você teria coragem de ser o primeiro paciente?", "d": "22/01/2026", "v": 565, "u": "https://www.instagram.com/reel/DT1aR9ugHvb/", "c": "DT1aR9ugHvb", "s": 0}, {"t": "Sobre cálculos renais!", "d": "24/07/2024", "v": 509, "u": "https://www.instagram.com/reel/C9zSGPXOqcO/", "c": "C9zSGPXOqcO", "s": 0}, {"t": "#drc #irc #hemodialise #nefro #enfermagem #renalcronico #eusourenal #doencarenal #dialise #f…", "d": "30/08/2025", "v": 486, "u": "https://www.instagram.com/reel/DN-2_QZgJtA/", "c": "DN-2_QZgJtA", "s": 0}, {"t": "#hemodialise #eusourenal #tx #diabetes #hipertesao #rim #renal #dietarenal #nefro #dietarena…", "d": "28/12/2024", "v": 484, "u": "https://www.instagram.com/reel/DEIs05RBa_o/", "c": "DEIs05RBa_o", "s": 0}, {"t": "Paciente renal é considerado PCD? 🤔", "d": "14/04/2025", "v": 472, "u": "https://www.instagram.com/reel/DIc3RIWOtfq/", "c": "DIc3RIWOtfq", "s": 0}, {"t": "Cartão de estacionamento prioritário!", "d": "17/04/2025", "v": 464, "u": "https://www.instagram.com/reel/DIj9ZF1hp45/", "c": "DIj9ZF1hp45", "s": 0}, {"t": "Coceira x produtos de limpeza", "d": "31/05/2025", "v": 461, "u": "https://www.instagram.com/reel/DKU5fKyAlo3/", "c": "DKU5fKyAlo3", "s": 0}, {"t": "Pessoas negras tende a ter que sangue mais grosso?", "d": "04/12/2025", "v": 444, "u": "https://www.instagram.com/reel/DR2ZISmAHLj/", "c": "DR2ZISmAHLj", "s": 0}, {"t": "Entendendo os parâmetros - Fresenius", "d": "19/07/2025", "v": 443, "u": "https://www.instagram.com/reel/DMSzgJluCNL/", "c": "DMSzgJluCNL", "s": 0}, {"t": "Será que o própolis pode acabar com seu painel?🤔", "d": "23/11/2025", "v": 430, "u": "https://www.instagram.com/reel/DRZ_FrcgAYR/", "c": "DRZ_FrcgAYR", "s": 0}, {"t": "#drc #irc #hemodialise #saude #enfermagem #tecnicaenfermagem #enfermeira #fyyy #dialise #sau…", "d": "30/08/2025", "v": 426, "u": "https://www.instagram.com/reel/DN-3VgxgP5x/", "c": "DN-3VgxgP5x", "s": 0}, {"t": "IRC doença terminal!? 🤔", "d": "24/12/2024", "v": 423, "u": "https://www.instagram.com/reel/DD-jMG1BBp-/", "c": "DD-jMG1BBp-", "s": 0}, {"t": "Um grande avanço nos estudos contra DRC e outras doenças, lembrando que a células troncos (m…", "d": "30/11/2025", "v": 422, "u": "https://www.instagram.com/reel/DRszm2-j0uc/", "c": "DRszm2-j0uc", "s": 0}, {"t": "Ainda sobre cálculos renais", "d": "24/07/2024", "v": 421, "u": "https://www.instagram.com/reel/C9zTUcPutJJ/", "c": "C9zTUcPutJJ", "s": 0}, {"t": "Para pacientes e pessoas no geral.", "d": "19/10/2024", "v": 415, "u": "https://www.instagram.com/reel/DBTliHJu00R/", "c": "DBTliHJu00R", "s": 0}, {"t": "Diante tatuagem e IRC, pode ou não pode fazer !?", "d": "25/01/2025", "v": 408, "u": "https://www.instagram.com/reel/DFQVCNWuf-H/", "c": "DFQVCNWuf-H", "s": 0}, {"t": "Sobre tempo de esquemia", "d": "24/02/2025", "v": 360, "u": "https://www.instagram.com/reel/DGd98Qov_Sr/", "c": "DGd98Qov_Sr", "s": 0}, {"t": "Diálise de perfil viver sabe o que é?", "d": "30/06/2025", "v": 338, "u": "https://www.instagram.com/reel/DLhXXidAvco/", "c": "DLhXXidAvco", "s": 0}, {"t": "Sobre aspecto e coloração da pele!", "d": "25/01/2025", "v": 334, "u": "https://www.instagram.com/reel/DFPwGfauuXv/", "c": "DFPwGfauuXv", "s": 0}, {"t": "Vida pessoal X vida profissional", "d": "22/07/2025", "v": 287, "u": "https://www.instagram.com/reel/DMbSWE1OqHC/", "c": "DMbSWE1OqHC", "s": 0}, {"t": "Dic: Verifique se o equipo está fechado!", "d": "20/07/2025", "v": 273, "u": "https://www.instagram.com/reel/DMWf1Q6skWS/", "c": "DMWf1Q6skWS", "s": 0}, {"t": "Alcoolização das glândulas da paratireoides.", "d": "11/05/2025", "v": 271, "u": "https://www.instagram.com/reel/DJiKiG4O77e/", "c": "DJiKiG4O77e", "s": 0}, {"t": "Fluxo alto na HD CONVENCIONAL", "d": "15/07/2025", "v": 269, "u": "https://www.instagram.com/reel/DMIZJ6Mue98/", "c": "DMIZJ6Mue98", "s": 0}, {"t": "⚠️ Recirculação ⚠️", "d": "24/07/2025", "v": 262, "u": "https://www.instagram.com/reel/DMf8zUKuyKx/", "c": "DMf8zUKuyKx", "s": 0}, {"t": "Feliz pascoa a todos 🙏🏻", "d": "20/04/2025", "v": 262, "u": "https://www.instagram.com/reel/DIrZjLfu3-6/", "c": "DIrZjLfu3-6", "s": 0}, {"t": "(sem legenda — conferir no vídeo)", "d": "18/10/2024", "v": 241, "u": "https://www.instagram.com/reel/DBRUTUHRlKA/", "c": "DBRUTUHRlKA", "s": 0}, {"t": "Ganhar muito peso", "d": "30/06/2025", "v": 227, "u": "https://www.instagram.com/reel/DLhWw2xgEZl/", "c": "DLhWw2xgEZl", "s": 0}, {"t": "Qual sua opinião? 👇🏻👇🏻👇🏻👇🏻", "d": "24/07/2025", "v": 208, "u": "https://www.instagram.com/reel/DMf-I3dOzdW/", "c": "DMf-I3dOzdW", "s": 0}, {"t": "⚠️ Enquanto aguardo o TX o que fazer !? ⚠️", "d": "24/07/2025", "v": 183, "u": "https://www.instagram.com/reel/DMf9bUUOqbc/", "c": "DMf9bUUOqbc", "s": 0}, {"t": "Diálise peritoneal X problemas cardíacos", "d": "07/07/2025", "v": 160, "u": "https://www.instagram.com/reel/DL03NJhMm_p/", "c": "DL03NJhMm_p", "s": 0}, {"t": "HDF baixa painel????", "d": "15/07/2025", "v": 159, "u": "https://www.instagram.com/reel/DMIZDL7Oz92/", "c": "DMIZDL7Oz92", "s": 0}, {"t": "Nem sempre é por amor as vezes é pela necessidade!", "d": "22/07/2025", "v": 149, "u": "https://www.instagram.com/reel/DMbRjMcOSGO/", "c": "DMbRjMcOSGO", "s": 0}, {"t": "Cuidado, está dica pode te ajudar a evitar esse acidente!", "d": "20/07/2025", "v": 146, "u": "https://www.instagram.com/reel/DMWfhKysfM6/", "c": "DMWfhKysfM6", "s": 0}, {"t": "Fisioterapia durante a sessão", "d": "22/07/2025", "v": 145, "u": "https://www.instagram.com/reel/DMbSI5au3Rc/", "c": "DMbSI5au3Rc", "s": 0}, {"t": "Dica de ouro para pacientes renais!!", "d": "20/07/2025", "v": 133, "u": "https://www.instagram.com/reel/DMWgcTJM5zx/", "c": "DMWgcTJM5zx", "s": 0}, {"t": "Pega essa dica: como evitar entrar ar na linha", "d": "20/07/2025", "v": 126, "u": "https://www.instagram.com/reel/DMWgGrFspSP/", "c": "DMWgGrFspSP", "s": 0}, {"t": "Fluxo bomba X painel máquina fresenius", "d": "19/07/2025", "v": 115, "u": "https://www.instagram.com/reel/DMSw8FbO3Fg/", "c": "DMSw8FbO3Fg", "s": 0}, {"t": "Fluxo muito alto tem indicações apenas em alguns casos!", "d": "19/07/2025", "v": 104, "u": "https://www.instagram.com/reel/DMSxr4zuugK/", "c": "DMSxr4zuugK", "s": 0}, {"t": "Prioridade por ser menor de idade", "d": "15/07/2025", "v": 96, "u": "https://www.instagram.com/reel/DMIZbN8uJ8Y/", "c": "DMIZbN8uJ8Y", "s": 0}, {"t": "Fluxo do rolete e da tela porque da diferença parte 1", "d": "19/07/2025", "v": 94, "u": "https://www.instagram.com/reel/DMSyXNYuEgd/", "c": "DMSyXNYuEgd", "s": 0}, {"t": "Anemia renal", "d": "19/07/2025", "v": 93, "u": "https://www.instagram.com/reel/DMSxWR8uK7U/", "c": "DMSxWR8uK7U", "s": 0}, {"t": "Transfusão sanguínea X painel", "d": "19/07/2025", "v": 89, "u": "https://www.instagram.com/reel/DMSx-TrOVYs/", "c": "DMSx-TrOVYs", "s": 0}, {"t": "Entendendo conceitos", "d": "19/07/2025", "v": 86, "u": "https://www.instagram.com/reel/DMSyhD0O2s6/", "c": "DMSyhD0O2s6", "s": 0}, {"t": "Conceito explicado e considerações", "d": "19/07/2025", "v": 84, "u": "https://www.instagram.com/reel/DMSy9Xcu2Jp/", "c": "DMSy9Xcu2Jp", "s": 0}, {"t": "Métodos contraceptivos", "d": "15/07/2025", "v": 72, "u": "https://www.instagram.com/reel/DMIYyPMucM0/", "c": "DMIYyPMucM0", "s": 0}, {"t": "Falta de apetite DRC", "d": "15/07/2025", "v": 67, "u": "https://www.instagram.com/reel/DMIYqw3uYWv/", "c": "DMIYqw3uYWv", "s": 0}]}, {"tema": "Humor, fé e vida real", "videos": [{"t": "De fã a amigo! Obrigado meu mano por levar essa pauta é muito importante ter pessoas como vo…", "d": "24/11/2026", "v": 24518, "u": "https://www.instagram.com/reel/DgHzMfqhePf/", "c": "DgHzMfqhePf", "s": 1}, {"t": "Bom dia pessoal, resolvi fazer esse vídeo pois vou precisar da ajuda de vocês!", "d": "30/06/2026", "v": 16712, "u": "https://www.instagram.com/reel/DaNtAiYgOFX/", "c": "DaNtAiYgOFX", "s": 1}, {"t": "Nem toda cicatriz da hemodiálise está no braço.", "d": "30/07/2026", "v": 12940, "u": "https://www.instagram.com/reel/DbcGivOAv-3/", "c": "DbcGivOAv-3", "s": 1}, {"t": "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconh…", "d": "26/11/2026", "v": 12523, "u": "https://www.instagram.com/reel/DgNhweKBcB8/", "c": "DgNhweKBcB8", "s": 0}, {"t": "Qual foi a coisa mais absurda que já te perguntaram?", "d": "15/08/2026", "v": 11058, "u": "https://www.instagram.com/reel/DcEmxFFAhw_/", "c": "DcEmxFFAhw_", "s": 0}, {"t": "Muitos não acreditavam que eu fosse resistir…", "d": "24/07/2026", "v": 10034, "u": "https://www.instagram.com/reel/DbLE0dPgCyF/", "c": "DbLE0dPgCyF", "s": 0}, {"t": "Todo paciente renal perdeu alguma coisa pelo caminho.", "d": "12/08/2026", "v": 7998, "u": "https://www.instagram.com/reel/Db8AXuXgzRC/", "c": "Db8AXuXgzRC", "s": 0}, {"t": "Um pouquinho de quem é a pessoa que fala com vocês aqui é nas outras redes! Ouçam com atençã…", "d": "01/06/2026", "v": 7815, "u": "https://www.instagram.com/reel/DZEL_4NghkP/", "c": "DZEL_4NghkP", "s": 0}, {"t": "Foram 5 dias na unidade coronariana (a qual terei eterna gratidão por aqueles profissionais…", "d": "27/06/2026", "v": 7790, "u": "https://www.instagram.com/reel/DaGyX-3g70l/", "c": "DaGyX-3g70l", "s": 0}, {"t": "Existe tenho um medo que creio que muitos pacientes passam ou já passaram por isso ❤️‍🩹", "d": "02/08/2026", "v": 4939, "u": "https://www.instagram.com/reel/Dbio3jFgflV/", "c": "Dbio3jFgflV", "s": 0}, {"t": "Vou ter muito conteúdo pra aqui sobre essa internação,", "d": "19/06/2026", "v": 4732, "u": "https://www.instagram.com/reel/DZxdprlApzu/", "c": "DZxdprlApzu", "s": 0}, {"t": "Os cachorros ja nascem sabendo amar talvez seja por isso que a passagem deles pela nossa vid…", "d": "13/11/2026", "v": 4450, "u": "https://www.instagram.com/reel/DfsREkIg86V/", "c": "DfsREkIg86V", "s": 0}, {"t": "Última sessão de 2025, espero que todos tenham um bom ano novo e com muita resiliência!", "d": "31/12/2025", "v": 1691, "u": "https://www.instagram.com/reel/DS7zdOqgIOd/", "c": "DS7zdOqgIOd", "s": 0}, {"t": "Peço a todos meus amigos queande energias positivas a @luizperillo que Deus possa interceder…", "d": "28/09/2025", "v": 1072, "u": "https://www.instagram.com/reel/DPKQChcD4W8/", "c": "DPKQChcD4W8", "s": 0}]}];
+var RAPIDAS = [{"tema": "Reuso do capilar", "frase": "Sobre reuso do capilar, expliquei isso aqui: https://www.instagram.com/reel/DhkZSncAbe-/"}, {"tema": "Fila, transplante e doação de órgãos", "frase": "Sobre fila e transplante, expliquei isso aqui: https://www.instagram.com/reel/Dav7nKTgvGX/"}, {"tema": "Doação de órgãos (famílias que não autorizam)", "frase": "Sobre doação de órgãos, expliquei isso aqui: https://www.instagram.com/reel/Dhn4QR8g4bu/"}, {"tema": "Fístula e acesso vascular", "frase": "Sobre cuidado com a fístula e o braço, expliquei isso aqui: https://www.instagram.com/reel/DZP65vSAB7B/"}, {"tema": "Medicamentos e exames", "frase": "Sobre medicamento e qualidade óssea, expliquei isso aqui: https://www.instagram.com/reel/DW5DU-XgA5Z/"}, {"tema": "Potássio e alimentação", "frase": "Sobre potássio, fósforo e creatinina, expliquei isso aqui: https://www.instagram.com/reel/DbOmXwBA3A2/"}, {"tema": "Carambola", "frase": "Sobre carambola, expliquei isso aqui: https://www.instagram.com/reel/C92fkbzub9b/"}, {"tema": "Peso seco, líquido e sintomas na sessão", "frase": "Sobre peso seco, expliquei isso aqui: https://www.instagram.com/reel/DXvPcKEgSoU/"}, {"tema": "Direitos, SUS e cobrança", "frase": "Sobre seus direitos durante a hemodiálise, expliquei isso aqui: https://www.instagram.com/reel/Dayo96sAD8w/"}, {"tema": "Rotina de hemodiálise e tratamento", "frase": "Sobre entender a hemodiálise, expliquei isso aqui: https://www.instagram.com/reel/DYOHyIog_Fs/"}];
+var SEM_THUMB = ["DgG0g1ZADlI", "DcifeIVAW58", "DgNhweKBcB8"];
+var LIMITE_INICIAL = 8;
+
+var estado = { tema: "todos", busca: "", destaques: false, ordem: "vistos", expandidos: {} };
+
+function norm(s){
+  return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function fmtViews(v){
+  if (v >= 100000) return Math.round(v/1000) + " mil visualizações";
+  if (v >= 1000){
+    var k = (v/1000).toFixed(1).replace(".", ",").replace(",0", "");
+    return k + " mil visualizações";
+  }
+  return v + " visualizações";
+}
+function dataNum(d){
+  var p = d.split("/");
+  return (+p[2]) * 10000 + (+p[1]) * 100 + (+p[0]);
+}
+function tituloExibicao(t){
+  if (!t || t.replace(/[.…\s]/g, "").length < 3) return "Vídeo sem título na legenda";
+  return t;
+}
+
+var totalVideos = 0;
+DADOS.forEach(function(sec){ totalVideos += sec.videos.length; });
+
+/* ---------- chips ---------- */
+var chipsEl = document.getElementById("chips");
+function chipHTML(id, rotulo, n, extra){
+  return '<button type="button" class="chip' + (extra || "") + '" data-tema="' + esc(id) + '" aria-pressed="false">' +
+    esc(rotulo) + (n !== null ? ' <span class="n">' + n + "</span>" : "") + "</button>";
+}
+var ROTULOS = {
+  "Potássio e alimentação": "Potássio",
+  "Peso seco, líquido e sintomas na sessão": "Peso seco",
+  "Fístula e acesso vascular": "Fístula",
+  "Medicamentos e exames": "Medicamentos",
+  "Reuso do capilar": "Reuso",
+  "Fila, transplante e doação de órgãos": "Transplante e doação",
+  "Direitos, SUS e cobrança": "Direitos e SUS",
+  "Rotina de hemodiálise e tratamento": "Rotina",
+  "Humor, fé e vida real": "Humor e fé"
+};
+var chipsHTML = chipHTML("todos", "Todos", totalVideos);
+DADOS.forEach(function(sec){ chipsHTML += chipHTML(sec.tema, ROTULOS[sec.tema] || sec.tema, sec.videos.length); });
+chipsHTML += '<button type="button" class="chip destaques" id="chip-destaques" aria-pressed="false">⭐ Só os destaques</button>';
+chipsEl.innerHTML = chipsHTML;
+
+chipsEl.addEventListener("click", function(ev){
+  var btn = ev.target.closest("button");
+  if (!btn) return;
+  if (btn.id === "chip-destaques"){
+    estado.destaques = !estado.destaques;
+  } else {
+    estado.tema = btn.getAttribute("data-tema");
+  }
+  render();
+});
+
+/* ---------- busca e ordem ---------- */
+var buscaEl = document.getElementById("busca");
+var searchbox = document.getElementById("searchbox");
+buscaEl.addEventListener("input", function(){
+  estado.busca = norm(buscaEl.value.trim());
+  searchbox.classList.toggle("tem-texto", buscaEl.value.length > 0);
+  render();
+});
+document.getElementById("limpar-busca").addEventListener("click", function(){
+  buscaEl.value = "";
+  estado.busca = "";
+  searchbox.classList.remove("tem-texto");
+  buscaEl.focus();
+  render();
+});
+document.getElementById("ordenar").addEventListener("change", function(ev){
+  estado.ordem = ev.target.value;
+  render();
+});
+
+/* ---------- copiar ---------- */
+var toastEl = document.getElementById("toast");
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("mostrar");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("mostrar"); }, 2400);
+}
+function copiar(texto, msg){
+  function ok(){ toast(msg); }
+  function falha(){
+    var ta = document.createElement("textarea");
+    ta.value = texto;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); ok(); }
+    catch(e){ toast("Não consegui copiar. Segure no link para copiar."); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(ok, falha);
+  } else { falha(); }
+}
+
+/* ---------- cards ---------- */
+var playSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"/></svg>';
+var copySVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+
+function cardHTML(v, tema){
+  var titulo = tituloExibicao(v.t);
+  var thumb = '<span class="capa-simples" aria-hidden="true"><span class="ct">' + esc(titulo) + '</span><span class="ch">@canalrenal</span></span>';
+  if (SEM_THUMB.indexOf(v.c) === -1){
+    thumb += '<img src="assets/thumbs/' + v.c + '.jpg" alt="Capa do vídeo: ' + esc(titulo) + '" loading="lazy" decoding="async">';
+  }
+  return '<article class="card">' +
+    '<a class="thumb" href="' + v.u + '" target="_blank" rel="noopener" aria-label="Assistir no Instagram: ' + esc(titulo) + '">' +
+      thumb +
+      (v.s ? '<span class="selo">⭐ Destaque</span>' : "") +
+      '<span class="play">' + playSVG + "</span>" +
+    "</a>" +
+    '<div class="corpo">' +
+      '<span class="card-tema">' + esc(tema) + "</span>" +
+      '<h3 class="card-titulo">' + esc(titulo) + "</h3>" +
+      '<p class="card-meta">' + v.d + " · " + fmtViews(v.v) + "</p>" +
+      '<div class="acoes">' +
+        '<a class="btn-assistir" href="' + v.u + '" target="_blank" rel="noopener">' + playSVG + "Assistir</a>" +
+        '<button type="button" class="btn-copiar" data-copiar="' + v.u + '" aria-label="Copiar link deste vídeo" title="Copiar link">' + copySVG + "</button>" +
+      "</div>" +
+    "</div>" +
+  "</article>";
+}
+
+function filtrar(sec){
+  return sec.videos.filter(function(v){
+    if (estado.destaques && !v.s) return false;
+    if (estado.busca){
+      var alvo = norm(v.t + " " + sec.tema);
+      var termos = estado.busca.split(/\s+/);
+      for (var i = 0; i < termos.length; i++){
+        if (alvo.indexOf(termos[i]) === -1) return false;
+      }
+    }
+    return true;
+  });
+}
+
+var catalogoEl = document.getElementById("catalogo");
+var resultadoEl = document.getElementById("resultado");
+
+function render(){
+  /* chips ativos */
+  var botoes = chipsEl.querySelectorAll("button[data-tema]");
+  botoes.forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-tema") === estado.tema ? "true" : "false");
+  });
+  document.getElementById("chip-destaques").setAttribute("aria-pressed", estado.destaques ? "true" : "false");
+
+  var buscando = estado.busca.length > 0;
+  var html = "";
+  var mostrados = 0;
+
+  DADOS.forEach(function(sec){
+    if (estado.tema !== "todos" && estado.tema !== sec.tema) return;
+    var lista = filtrar(sec).slice();
+    if (!lista.length) return;
+    if (estado.ordem === "recentes"){
+      lista.sort(function(a, b){ return dataNum(b.d) - dataNum(a.d); });
+    } else {
+      lista.sort(function(a, b){ return b.v - a.v; });
+    }
+    mostrados += lista.length;
+
+    var limitar = !buscando && !estado.destaques && estado.tema === "todos" && !estado.expandidos[sec.tema];
+    var visiveis = limitar ? lista.slice(0, LIMITE_INICIAL) : lista;
+
+    html += '<section class="tema" aria-label="' + esc(sec.tema) + '">' +
+      '<div class="tema-cabeca"><h2>' + esc(sec.tema) + '</h2><span class="conta">' +
+        lista.length + (lista.length === 1 ? " vídeo" : " vídeos") + "</span></div>" +
+      '<div class="grade">' +
+        visiveis.map(function(v){ return cardHTML(v, sec.tema); }).join("") +
+      "</div>";
+    if (limitar && lista.length > LIMITE_INICIAL){
+      html += '<button type="button" class="ver-todos" data-expandir="' + esc(sec.tema) + '">Ver todos os ' + lista.length + " vídeos deste tema</button>";
+    }
+    html += "</section>";
+  });
+
+  if (!mostrados){
+    html = '<div class="vazio"><p>Nenhum vídeo encontrado</p>' +
+      '<p class="dica">Tente outra palavra — por exemplo: potássio, fístula, carambola, reuso, peso seco.</p>' +
+      '<button type="button" id="limpar-tudo">Limpar busca e filtros</button></div>';
+  }
+  catalogoEl.innerHTML = html;
+
+  if (buscando || estado.tema !== "todos" || estado.destaques){
+    resultadoEl.innerHTML = "<strong>" + mostrados + "</strong> de " + totalVideos + " vídeos";
+  } else {
+    resultadoEl.innerHTML = "<strong>" + totalVideos + " vídeos</strong> em " + DADOS.length + " temas";
+  }
+}
+
+catalogoEl.addEventListener("click", function(ev){
+  var exp = ev.target.closest("[data-expandir]");
+  if (exp){
+    estado.expandidos[exp.getAttribute("data-expandir")] = true;
+    render();
+    return;
+  }
+  if (ev.target.id === "limpar-tudo"){
+    estado.tema = "todos";
+    estado.destaques = false;
+    estado.busca = "";
+    buscaEl.value = "";
+    searchbox.classList.remove("tem-texto");
+    render();
+    return;
+  }
+  var cp = ev.target.closest("[data-copiar]");
+  if (cp) copiar(cp.getAttribute("data-copiar"), "Link do vídeo copiado");
+});
+
+/* ---------- respostas rápidas ---------- */
+var rapidasEl = document.getElementById("rapidas-lista");
+rapidasEl.innerHTML = RAPIDAS.map(function(r, i){
+  return '<div class="rapida"><div class="txt">' +
+    '<div class="rt">' + esc(r.tema) + "</div>" +
+    '<div class="rf">' + esc(r.frase) + "</div></div>" +
+    '<button type="button" data-rapida="' + i + '">Copiar</button></div>';
+}).join("");
+rapidasEl.addEventListener("click", function(ev){
+  var btn = ev.target.closest("[data-rapida]");
+  if (!btn) return;
+  var r = RAPIDAS[+btn.getAttribute("data-rapida")];
+  copiar(r.frase, "Resposta copiada — é só colar no grupo");
+});
+
+render();
+</script>
+</body>
+</html>
