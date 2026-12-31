@@ -304,6 +304,14 @@
     html{scroll-behavior:auto}
     #toast{transition:none}
   }
+  #convite-ig{width:min(440px,92vw);max-height:90vh;overflow:auto;padding:46px 24px 26px;border:1px solid #37654c;border-radius:var(--radius);background:var(--verde-900);color:var(--creme);box-shadow:0 24px 80px #0006;text-align:center}
+  #convite-ig::backdrop{background:rgba(3,18,13,.75)}
+  #convite-ig button{position:absolute;right:6px;top:5px;width:44px;height:44px;font-size:28px;cursor:pointer;border:none;color:var(--menta);background:transparent}
+  #convite-ig h2{color:inherit;font:700 clamp(26px,6vw,34px)/1.12 Georgia,serif;margin:0 auto;max-width:17ch;text-wrap:balance}
+  #convite-ig p{margin:16px 0 24px;font-size:16px;line-height:1.55;color:var(--menta)}
+  #convite-ig a{display:block;padding:15px 10px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:700;background:var(--menta-viva);color:var(--verde-900)}
+  #convite-ig #ig-assistir{margin-top:12px;border:1px solid var(--menta-viva);background:transparent;color:var(--creme)}
+  #convite-ig :focus-visible{outline:2px solid white;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -652,6 +660,41 @@ rapidasEl.addEventListener("click", function(ev){
 });
 
 render();
+</script>
+<dialog id="convite-ig" aria-labelledby="ig-titulo" aria-describedby="ig-texto">
+  <button type="button" aria-label="Fechar convite" autofocus>×</button>
+  <h2 id="ig-titulo">Você já segue o Canal Renal?</h2>
+  <p id="ig-texto">Acompanhe no Instagram as experiências de quem vive a hemodiálise há 26 anos e fala sobre doença renal e transplante.</p>
+  <a href="https://www.instagram.com/canalrenal/" target="_blank" rel="noopener noreferrer">Seguir @canalrenal no Instagram</a>
+  <a id="ig-assistir" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+</dialog>
+<script>
+(function(){
+  const dialog = document.getElementById('convite-ig');
+  if (typeof dialog.showModal !== 'function') return;
+  const watch = document.getElementById('ig-assistir');
+  const key = 'canalrenal.conviteInstagram.v1';
+  let seen = false;
+  try { seen = sessionStorage.getItem(key) === '1'; } catch {}
+  dialog.querySelector('button').onclick = () => dialog.close();
+  watch.onclick = () => dialog.close();
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right ||
+        e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+  });
+  document.getElementById('catalogo').addEventListener('click', e => {
+    if (seen || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const link = e.target.closest('a.thumb, a.btn-assistir');
+    if (!link) return;
+    watch.href = link.href;
+    dialog.showModal();
+    e.preventDefault();
+    seen = true;
+    try { sessionStorage.setItem(key, '1'); } catch {}
+  });
+})();
 </script>
 </body>
 </html>
