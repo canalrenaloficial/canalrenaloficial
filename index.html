@@ -267,6 +267,42 @@ h2{font-size:clamp(30px,4.2vw,44px)}
 @media(max-width:860px){.order{padding:30px 24px}.order-grid{grid-template-columns:1fr;gap:34px}}
 @media(max-width:560px){.order-cta{padding:26px 22px}}
 
+/* e-books: destaque + cards clicáveis */
+.ebooks{background:var(--surface);border-bottom:1px solid var(--line)}
+.featured-book{display:grid;grid-template-columns:300px 1fr;gap:52px;align-items:center;margin-top:48px;background:linear-gradient(155deg,#1e3d2a,#12241a);border:1px solid #2f6b45;border-radius:var(--radius);padding:44px}
+.cover{--cover:#1c7a45;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;background:linear-gradient(160deg,var(--cover),#0d1e13 130%);border:1px solid rgba(255,255,255,.18);box-shadow:18px 24px 44px rgba(0,0,0,.5),inset 6px 0 0 rgba(0,0,0,.35);padding:26px 22px 22px 30px;display:flex;flex-direction:column;color:#fff}
+.cover .cover-tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.cover .cover-title{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:27px;line-height:1.2;margin-top:14px}
+.cover .cover-author{margin-top:auto;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.cover .cover-brand{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
+.featured-book .tag{font-size:13.5px;font-weight:700;color:var(--green)}
+.featured-book h3{font-size:clamp(28px,3.6vw,38px);margin-top:8px}
+.featured-book .desc{color:var(--body-text);font-size:17px;margin-top:16px;max-width:560px}
+.featured-book .author{color:var(--muted);font-size:14.5px;margin-top:14px}
+.featured-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.featured-price{font-weight:700;font-size:17px}
+.featured-price small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.book-card{text-align:left;background:#1b2b21;border:1.5px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;gap:14px;transition:border-color .15s ease,background .15s ease}
+.book-card:hover{border-color:var(--green)}
+.book-card.on{border-color:var(--green);background:#1e3d2a}
+.book-card .cover{aspect-ratio:3/3.4;padding:16px 14px 14px 20px;box-shadow:8px 12px 24px rgba(0,0,0,.45),inset 5px 0 0 rgba(0,0,0,.35)}
+.book-card .cover .cover-title{font-size:16.5px;margin-top:8px}
+.book-card .cover .cover-tag{font-size:10px}
+.book-card .cover .cover-author{font-size:11px}
+.book-card .cover .cover-brand{display:none}
+.book-card .bc-tag{font-size:12px;font-weight:700;color:var(--green)}
+.book-card .bc-title{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:18px;line-height:1.25}
+.book-card .bc-more{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:auto}
+.book-card.on .bc-more{color:var(--green)}
+@media(max-width:960px){.book-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .featured-book{grid-template-columns:1fr;gap:32px;padding:30px 24px}
+  .featured-book .cover{max-width:230px}
+  .book-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.book-card{padding:14px;gap:10px}.book-card .bc-title{font-size:16px}.book-card .cover .cover-title{font-size:14.5px}}
+
 /* redes + grupo */
 .whats{background:linear-gradient(150deg,#1e5535,#123722 72%);border-top:1px solid #2f6b45;border-bottom:1px solid #2f6b45}
 .whats .rule{background:#8fe6b0}
@@ -302,9 +338,11 @@ footer h4{font-family:"Public Sans",sans-serif;font-size:14px;font-weight:700;co
 .hashtags{color:var(--green);font-weight:600;font-size:14.5px}
 @media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:32px}}
 
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,160%);opacity:0;pointer-events:none;background:#e9f4ec;color:#0c1410;font-weight:600;font-size:15px;padding:14px 22px;border-radius:10px;z-index:70;transition:transform .3s ease,opacity .3s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
 a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 ::selection{background:var(--btn);color:#fff}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.car-track,.car-dot,.sizes button,.model-tabs button,.book-card{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.btn,.car-track,.car-dot,.sizes button,.model-tabs button,.book-card{transition:none}}
 
 /* compacto */
 .order{margin-top:44px;padding:26px}
@@ -331,104 +369,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 #orderMsg{grid-column:1/-1;margin-top:2px}
 @media(max-width:560px){.order{padding:20px 16px}.order-cta{padding:16px}#orderForm{grid-template-columns:1fr}#orderForm .row4{grid-template-columns:1fr 1fr}}
 
-/* Paleta do Canal Renal */
-:root{--forest:#00251b;--mint:#82ffba;--gold:#dfb653;--paper:#faf9f5;--sage:#e4efe3;--green:var(--mint);--btn:#006844;--btn-hover:#004a32;--bg:var(--forest)}
-.topbar,footer{background:var(--forest)}
-.brand{font-size:clamp(21px,3vw,34px);letter-spacing:-1px}
-.nav{margin:0 auto;border-left:1px solid #bbcfc3;padding-left:2vw;gap:2vw}
-.nav a{color:white}
-.btn{border-radius:10px;box-shadow:none;font-weight:700}
-.top-whats,.hero .btn-outline{background:transparent;border:1.5px solid var(--mint);color:white}
-.top-whats:hover,.hero .btn-outline:hover{background:#124633;color:white}
-.hero{position:relative;isolation:isolate;padding:0;overflow:hidden;background:radial-gradient(ellipse at 45% 0,#244521,transparent 65%),linear-gradient(125deg,#101f10,#00180f)}
-.hero-grid{grid-template-columns:55% 45%;gap:0}
-.hero-grid>div{padding:clamp(38px,5vw,76px) 0;z-index:1}
-.hero .cargo,.shop-label{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:white}
-.cargo span{color:var(--gold)}
-.hero h1{font-size:clamp(48px,7vw,86px);letter-spacing:-.045em;line-height:.96}
-.hero h1 em{display:block;font-size:.54em;font-style:italic;letter-spacing:-.035em;margin-top:12px;line-height:1.12}
-.hero p.sub{color:white;max-width:440px;font-size:clamp(17px,2vw,22px);line-height:1.4}
-.hero-ctas{margin-top:26px}
-.hero .btn-green,.whats .btn-green{background:var(--mint);color:#00251b}
-.hero .btn-green:hover,.whats .btn-green:hover{background:#afffd2}
-.hero-photo{position:relative;align-self:stretch;max-width:none}
-.hero-photo img{position:absolute;inset:0 auto 0 -15%;width:130%;max-width:none;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 88%,transparent)}
-.about,.ebooks,.shirts,#redes{color-scheme:light;--green:#006641;--ink:#062e23;--muted:#41594f;--body-text:#233f34;--line:#cadbce;--surface:white;--panel:#e2eee5;color:var(--ink);background:var(--paper);padding:52px 0}
-.about{padding:30px 0}
-.summary{display:grid;grid-template-columns:32% 1fr;align-items:center}
-.summary>p{font:bold clamp(42px,6vw,76px)/1 Georgia,serif;color:#00462d;text-align:center;padding-right:20px;letter-spacing:-.04em}
-.summary em{display:block;font-size:.52em;font-weight:normal;letter-spacing:-.02em}
-.summary>div{border-left:2px solid var(--gold);padding-left:4vw}
-.summary h2{font-size:clamp(28px,3.7vw,40px);margin-bottom:5px}
-.summary button{cursor:pointer;color:var(--green);background:none;border:0;font:inherit;font-weight:bold;padding:9px 0}
-#story{margin-top:32px}
-.ebooks{background:var(--sage)}
-.library-head,.library-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.library-head{justify-content:space-between;gap:18px}
-.library-filter button{font:inherit;font-weight:600;font-size:15px;padding:8px 21px;border:1px solid #a8bfb0;background:#f4f8f1;color:var(--forest);border-radius:15px;cursor:pointer}
-.library-filter button:hover{border-color:var(--forest)}
-.library-filter [aria-pressed=true]{background:#003928;color:white;border-color:transparent}
-.library-note{font-size:15px;color:var(--muted);margin:12px 0 24px}
-.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-.library-card{border-radius:14px;background:#fffefa;padding:16px;box-shadow:0 4px 16px #00362009}
-.book-art{position:relative;display:grid;place-items:center;aspect-ratio:1.12;background:linear-gradient(115deg,#d9cec1,#f3ece2);border-radius:8px;overflow:hidden}
-.book-art img{position:absolute;max-height:86%;max-width:78%;box-shadow:-7px 9px 12px #352d2133;transform:perspective(800px) rotateY(9deg)}
-.book-art span{position:absolute;top:9px;right:9px;background:var(--mint);padding:4px 14px;border-radius:10px;font-size:14px;font-weight:bold}
-[data-kind=paid] .book-art span{background:#efc96c}
-.library-card h3{font-size:clamp(21px,2vw,25px);margin:15px 0 8px;min-height:2.35em}
-.library-card p{font-size:15px;line-height:1.48;color:var(--muted)}
-.library-card>p{min-height:4.5em}
-.library-card summary{cursor:pointer;text-align:center;font-weight:700;border-radius:8px;border:1.5px solid var(--btn);padding:9px;color:var(--btn);margin:16px 0 0}
-[data-kind=paid] summary,.library-card summary:hover{background:var(--btn);color:white}
-.library-card details p{margin-top:12px}
-.shop-label{color:#876417}
-.shirts .lead{margin-top:5px}
-.offer,.offer.featured,.order-cta{background:white;border-color:var(--line);box-shadow:none}
-.offer img{height:auto}
-.offer .tipo{display:none}
-.order{background:var(--sage);border-color:var(--line)}
-.order-grid>*{min-width:0}
-#orderForm .row4{grid-template-columns:repeat(2,minmax(0,1fr))}
-#orderForm :is(input,select,textarea){font-family:inherit;min-width:0;border-color:#91a99a}
-#orderForm select:focus-visible{outline-color:#006844}
-.whats{background:linear-gradient(120deg,#123e29,#00241a)}
-.whats-card{background:transparent;border:none;border-left:2px solid var(--gold);border-radius:0;box-shadow:none}
-@media(max-width:920px){
-.nav{gap:0;padding-left:5px}
-.nav a{padding:7px}
-.library-grid{gap:14px}
-.library-card{padding:12px}
-.hero-ctas .btn{padding:12px 15px}
-}
-@media(max-width:760px){
-.wrap{padding-inline:16px}
-.nav{border:none;padding:0;justify-content:space-around}
-.top-whats{font-size:13px;padding:8px 10px}
-.hero-grid{grid-template-columns:1fr}
-.hero-grid>div{padding:36px 0 22px}
-.hero h1{font-size:clamp(43px,12vw,66px)}
-.hero .cargo{font-size:12px}
-.hero-ctas{gap:8px;margin-top:20px}
-.hero-ctas .btn{font-size:14px;padding:10px 13px;min-height:46px}
-.hero-photo{height:min(85vw,415px);width:min(100%,420px);justify-self:center}
-.hero-photo img{mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent),linear-gradient(transparent,black 9%);mask-composite:intersect}
-.summary{grid-template-columns:1fr;gap:16px}
-.summary>p{text-align:left;font-size:38px}
-.summary em{display:inline;font-size:.58em}
-.summary>div{padding-left:16px}
-.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.library-filter{gap:6px}
-.library-filter button{font-size:14px;padding:8px 14px}
-.order{padding:12px}
-.order-cta{padding:14px}
-.whats-card{padding:18px}
-}
-@media(max-width:540px){
-.library-grid{grid-template-columns:1fr}
-.library-card{padding:16px}
-.library-card h3,.library-card>p{min-height:0}
-.book-art{max-height:310px;width:100%}
-}
+.status-label{display:inline-block;background:#183b29;color:#aff4c5;border:1px solid #376b4c;border-radius:12px;padding:9px 16px;font-size:16px;line-height:1.4;text-align:center}
+#shirtCarousel>.status-label{display:block;margin:14px auto 0;width:fit-content}
+#invite{margin:auto;width:min(440px,92vw);padding:30px 24px 20px;color:var(--ink);background:#102519;border:1px solid #39664b;border-radius:20px;text-align:center;box-shadow:0 24px 80px #0007}
+#invite::backdrop{background:#020805ba}
+#invite h2{font-size:29px;line-height:1.15}
+#invite p{margin:16px 0 22px;color:var(--body)}
+#invite .btn{width:100%}
+#invite button{display:block;margin:8px auto 0;min-height:44px;padding:8px 18px;background:none;border:none;color:var(--ink);font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -437,9 +385,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
   <div class="wrap">
     <a class="brand" href="#topo">Canal <span>Renal</span></a>
     <nav class="nav" aria-label="Seções da página">
-      <a href="#historia">Minha história</a>
-      <a href="#ebooks">E-books</a>
+      <a href="#historia">História</a>
       <a href="#camisetas">Camisetas</a>
+      <a href="#ebooks">E-books</a>
+      <a href="#redes">Redes</a>
     </nav>
     <a class="btn btn-green top-whats" href="https://chat.whatsapp.com/DFjEh2R04MR18Xx4fpFJDu" target="_blank" rel="noopener">Grupo no WhatsApp</a>
   </div>
@@ -451,30 +400,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="cargo">Marcel Zanetti <span>•</span> @canalrenal</p>
-          <h1>Doença renal<br>sem rodeio.<em>De paciente para paciente.</em></h1>
-          <p class="sub">Há 26 anos faço hemodiálise. Aqui compartilho o que aprendi vivendo o tratamento.</p>
+          <p class="cargo">Marcel Zanetti · @canalrenal</p>
+          <h1>Doença renal sem rodeio: <em>de paciente para paciente.</em></h1>
+          <p class="sub"><strong>Paciente renal há 26 anos.</strong> Cobro o que ninguém cobra pela causa renal.</p>
           <div class="hero-ctas">
-            <a class="btn btn-green" href="#ebooks">Ver e-books grátis</a>
-            <a class="btn btn-outline" href="#camisetas">Ver camisetas</a>
+            <a class="btn btn-green" href="#camisetas">Ver camisetas</a>
+            <a class="btn btn-outline" href="#ebooks">Ver e-books</a>
           </div>
         </div>
         <figure class="hero-photo">
           <img src="bfd465128e.jpg" width="880" height="1100" fetchpriority="high" alt="Marcel Zanetti, criador do Canal Renal, vestindo a camiseta SIM">
+          <figcaption><b>Marcel Zanetti</b> · paciente renal
+            <span class="provisoria">Foto provisória — será substituída pela foto de roupa social.</span>
+          </figcaption>
         </figure>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>26 anos</b><span>de hemodiálise</span></div>
+        <div class="stat"><b>+9 mil</b><span>seguidores no Instagram</span></div>
+        <div class="stat"><b>E-books</b><span>Em breve</span></div>
       </div>
     </div>
   </section>
+
   <section class="about" id="historia">
     <div class="wrap">
-      <div class="summary">
-        <p>26 anos <em>de hemodiálise</em></p>
-        <div><h2>Minha história</h2>
-          <p>Criei o Canal Renal para falar do que a gente vive todos os dias.</p>
-          <button type="button" aria-expanded="false" aria-controls="story" id="readStory">Conheça minha história →</button>
-        </div>
-      </div>
-      <div id="story" hidden>
       <div class="about-grid">
         <figure class="about-photo">
           <img src="bfd465128e.jpg" width="880" height="1100" loading="lazy" alt="Marcel Zanetti, criador do Canal Renal">
@@ -482,7 +432,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
         </figure>
         <div>
           <div class="rule"></div>
-          <h3>Marcel Zanetti</h3>
+          <h2>Minha história</h2>
           <p>Faço hemodiálise há <strong>26 anos</strong>. Criei o Canal Renal para falar do que o paciente vive de verdade — sem discurso pronto.</p>
           <div class="mini-cards">
             <article class="mini-card">
@@ -507,59 +457,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
         </div>
       </div>
     </div>
-    </div>
   </section>
 
-  <script>
-  document.getElementById('readStory').onclick=function(){
-    const story=document.getElementById('story');
-    story.hidden=!story.hidden;
-    this.setAttribute('aria-expanded',String(!story.hidden));
-    this.textContent=story.hidden?'Conheça minha história →':'Recolher história ↑';
-  };
-  </script>
-  <section class="ebooks" id="ebooks"><div class="wrap">
-    <div class="library-head"><h2>E-books do Canal Renal</h2>
-      <div class="library-filter" role="group" aria-label="Filtrar e-books">
-        <button type="button" data-filter="all" aria-pressed="true">Todos</button>
-        <button type="button" data-filter="free" aria-pressed="false">Gratuitos</button>
-        <button type="button" data-filter="paid" aria-pressed="false">Pagos</button>
-      </div>
-    </div>
-    <p class="library-note"><b id="bookCount" aria-live="polite">5 títulos</b> em preparação · Por Marcel Zanetti</p>
-    <div class="library-grid">
-      <article class="library-card" data-kind="free">
-        <div class="book-art"><img loading="lazy" src="capas-ebooks/capa-guia-entrada.jpg" alt="Capa de Vou entrar em hemodiálise. E agora?"><span>Grátis</span></div>
-        <h3>Vou entrar em hemodiálise. E agora?</h3><p>O que esperar das primeiras sessões e quais dúvidas levar à equipe.</p>
-        <details><summary>Sobre o e-book</summary><p>O download gratuito será liberado aqui no lançamento.</p></details>
-      </article>
-      <article class="library-card" data-kind="paid">
-        <div class="book-art"><img loading="lazy" src="capas-ebooks/capa-potassio.jpg" alt="Capa de O fim do medo do potássio"><span>Pago</span></div>
-        <h3>O fim do medo do potássio</h3><p>Como conversar sobre o resultado do exame e as escolhas no prato.</p>
-        <details><summary>Sobre o e-book</summary><p>O preço e o link de compra serão publicados aqui no lançamento.</p></details>
-      </article>
-      <article class="library-card" data-kind="free">
-        <div class="book-art"><img loading="lazy" src="capas-ebooks/capa-peso-seco.jpg" alt="Capa de Entendendo o peso seco"><span>Grátis</span></div>
-        <h3>Entendendo o peso seco</h3><p>O que significa o peso seco e por que ele aparece nas conversas sobre diálise.</p>
-        <details><summary>Sobre o e-book</summary><p>O download gratuito será liberado aqui no lançamento.</p></details>
-      </article>
-      <article class="library-card" data-kind="paid">
-        <div class="book-art"><img loading="lazy" src="capas-ebooks/capa-cefaleia.jpg" alt="Capa de Cefaleia na hemodiálise"><span>Pago</span></div>
-        <h3>Cefaleia na hemodiálise</h3><p>Como descrever à equipe a dor de cabeça durante ou depois da sessão.</p>
-        <details><summary>Sobre o e-book</summary><p>O preço e o link de compra serão publicados aqui no lançamento.</p></details>
-      </article>
-      <article class="library-card" data-kind="paid">
-        <div class="book-art"><img loading="lazy" src="capas-ebooks/capa-mounjaro.jpg" alt="Capa de Mounjaro e o rim"><span>Pago</span></div>
-        <h3>Mounjaro e o rim</h3><p>Perguntas para levar ao nefrologista sobre o uso do medicamento.</p>
-        <details><summary>Sobre o e-book</summary><p>O preço e o link de compra serão publicados aqui no lançamento.</p></details>
-      </article>
-    </div>
-  </div></section>
   <section class="shirts" id="camisetas">
     <div class="wrap">
-      <p class="shop-label">Loja Canal Renal</p>
-      <h2>Vista essa causa.</h2>
-      <p class="lead">Camisetas sob encomenda com dois adesivos de brinde.</p>
+      <div class="rule"></div>
+      <h2>Camisetas do Canal Renal</h2>
+      <p class="lead">Conheça as estampas SIM e Floral. As encomendas estão temporariamente suspensas.</p>
+
       <div class="offer-grid">
         <article class="offer featured">
           <img src="e78ae55341.jpg" width="680" height="425" loading="lazy" alt="Camiseta masculina branca modelo SIM do Canal Renal">
@@ -568,13 +473,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
             <h3>Camiseta SIM</h3>
             <p>“SIM” no peito, rim floral nas costas.</p>
             <ul>
-              <li>Sob encomenda, sem estoque</li>
               <li>Masculina, feminina baby look e infantil</li>
               <li>2 adesivos de brinde</li>
             </ul>
             <div class="offer-foot">
-              <span class="offer-price">Sob consulta</span>
-              <a class="btn btn-green" href="#encomenda">Encomendar a SIM</a>
+              <strong class="status-label">Indisponível no momento</strong>
             </div>
           </div>
         </article>
@@ -585,13 +488,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
             <h3>Camiseta Floral</h3>
             <p>Rim de flores no peito, estampa completa nas costas.</p>
             <ul>
-              <li>Sob encomenda, sem estoque</li>
               <li>Masculina, feminina baby look e infantil</li>
               <li>2 adesivos de brinde</li>
             </ul>
             <div class="offer-foot">
-              <span class="offer-price">Sob consulta</span>
-              <a class="btn btn-outline" href="#encomenda">Encomendar a Floral</a>
+              <strong class="status-label">Indisponível no momento</strong>
             </div>
           </div>
         </article>
@@ -663,62 +564,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
             <button class="car-btn car-next" id="carNext" type="button" aria-label="Próxima foto">›</button>
           </div>
           <div class="car-dots" id="carDots"></div>
+          <strong class="status-label">Indisponível no momento</strong>
           <p class="car-hint">Toque para ampliar. Arraste para trocar.</p>
                 </div>
       </div>
 
-<div class="order" id="encomenda">
-        <div class="order-grid">
-          <div>
-            <h3>Encomende a sua camiseta</h3>
-            <p class="sob"><strong>Sob encomenda, sem estoque.</strong> A sua só é produzida depois que você encomenda, confirma e paga.</p>
-            <ol class="order-steps">
-              <li><span><b>Você encomenda</b> pelo formulário.</span></li>
-              <li><span><b>A gente confirma</b> valor, pagamento e prazo.</span></li>
-              <li><span><b>Só então ela é produzida</b> e enviada, com 2 adesivos.</span></li>
-            </ol>
-            <p class="order-price">Preço<small>sob consulta, confirmado antes da produção</small></p>
-          </div>
-
-          <div class="order-cta">
-            <h4>Fazer sua encomenda</h4>
-            <p>Preencha aqui mesmo.</p>
-            <form id="orderForm">
-              <input name="nome" placeholder="Seu nome" required>
-              <input name="email" type="email" placeholder="Seu e-mail" required>
-              <input name="whatsapp" placeholder="WhatsApp com DDD" required>
-              <input name="cep" placeholder="CEP" required>
-              <div class="row4">
-                <select aria-label="Modelo" name="modelo" required><option value="">Modelo</option><option>SIM</option><option>Floral</option></select>
-                <select aria-label="Tipo de camiseta" name="tipo" required><option value="">Tipo</option><option>Masculina</option><option>Feminina baby look</option><option>Infantil masculina</option><option>Infantil feminina</option></select>
-                <select aria-label="Tamanho" name="tamanho" required><option value="">Tam.</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>Infantil</option></select>
-                <input name="quantidade" type="number" min="1" value="1" required aria-label="Quantidade">
-              </div>
-              <input class="full" name="endereco" placeholder="Endereço completo" required>
-              <textarea class="full" name="observacao" placeholder="Observação (opcional)" rows="2"></textarea>
-              <label><input type="checkbox" required> Entendi que é sob encomenda, sem estoque.</label>
-              <button class="btn btn-green order-cta-btn" type="submit">Enviar encomenda</button>
-              <p id="orderMsg" class="order-cta-note"></p>
-            </form>
-            <script>
-            document.getElementById('orderForm').addEventListener('submit', async function(e){
-              e.preventDefault();
-              var f=new FormData(e.target), d={};
-              f.forEach(function(v,k){d[k]=v});
-              d.itens_resumo=d.quantidade+'x '+d.modelo+' '+d.tipo+' '+d.tamanho;
-              var msg=document.getElementById('orderMsg'); msg.textContent='Enviando...';
-              try{
-                await fetch('https://script.google.com/macros/s/AKfycby9Kp_1QHcHIUf921u5HD7-QVtLMd4kkRXiq-V9ddKP4IVdiUKy5LHoZLY4iiE8lApJvg/exec',{method:'POST',mode:'no-cors',body:JSON.stringify(d)});
-                msg.textContent='Solicitação enviada. Aguarde nosso contato para confirmar o pedido, o valor e o prazo.';
-                e.target.reset();
-              }catch(err){ msg.textContent='Não consegui enviar. Tenta de novo.'; }
-            });
-            </script>
-          </div>
-        </div>
-      </div>
         </div>
   </section>
+
+  <section class="ebooks" id="ebooks"><div class="wrap"><div class="rule"></div>
+  <h2>E-books do Canal Renal</h2>
+  <p class="lead"><strong class="status-label">Em breve</strong></p>
+  </div></section>
 
   <section class="whats" id="grupo">
     <div class="wrap">
@@ -789,7 +646,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
         <ul class="footer-links">
           <li><a href="#historia">História</a></li>
           <li><a href="#camisetas">Camisetas</a></li>
-          <li><a href="#encomenda">Encomendar camiseta</a></li>
           <li><a href="#ebooks">E-books</a></li>
           <li><a href="#grupo">Grupo de pacientes</a></li>
         </ul>
@@ -826,6 +682,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 
 <script>
 (function(){
+
+
   /* filtros do carrossel combinados: modelo (masculino/feminino — a
      feminina adulta é baby look) e tamanho. Só o botão Infantil mostra
      as camisetas de criança; P, M, G e GG mostram as de adulto. Clicar
@@ -1097,21 +955,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 })();
 </script>
 
+<dialog id="invite" aria-labelledby="invite-title" aria-describedby="invite-info">
+  <h2 id="invite-title">Você é paciente renal?</h2>
+  <p id="invite-info">Participe do grupo do Canal Renal no WhatsApp para trocar experiências e conversar com outros pacientes sobre o tratamento.</p>
+          <a class="btn btn-green" href="https://chat.whatsapp.com/DFjEh2R04MR18Xx4fpFJDu" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>
+  <button type="button" autofocus>Agora não</button>
+</dialog>
 <script>
-const filters=document.querySelectorAll('.library-filter button');
-const books=document.querySelectorAll('.library-card');
-function filterBooks(value){
- filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)));
- let count=0;
- books.forEach(book=>{
-  book.hidden=value!=='all' && book.dataset.kind!==value;
-  if(!book.hidden) count++;
- });
- document.getElementById('bookCount').textContent=count===1?'1 título':count+' títulos';
-}
-filters.forEach(b=>b.addEventListener('click',()=>filterBooks(b.dataset.filter)));
-document.querySelector('.hero-ctas a').addEventListener('click',()=>filterBooks('free'));
-document.querySelectorAll('.nav a[href="#ebooks"],footer a[href="#ebooks"]').forEach(a=>a.addEventListener('click',()=>filterBooks('all')));
+(function(){
+  const popup=document.getElementById('invite');
+  if(!popup.showModal)return;
+  const key='canalRenal.grupoExibido';
+  function remember(){try{sessionStorage.setItem(key,'1')}catch(e){}}
+  document.querySelectorAll('a[href^="https://chat.whatsapp.com/"]').forEach(a=>a.addEventListener('click',()=>{
+    remember();
+    popup.close();
+  }));
+  popup.querySelector('button').onclick=()=>popup.close();
+  popup.onclick=e=>{
+    const r=popup.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close();
+  };
+  setTimeout(()=>{
+    if(document.hidden||!document.getElementById('lightbox').hidden||location.hash==='#grupo')return;
+    try{if(sessionStorage.getItem(key))return}catch(e){}
+    popup.showModal();
+    remember();
+  },4000);
+})();
 </script>
 </body>
 </html>
