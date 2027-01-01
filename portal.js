@@ -62,3 +62,22 @@ if (zoom) {
     if (e.key === 'ArrowRight') step(1);
   };
 }
+const quick = document.getElementById('quickSearch');
+if (quick) quick.onsubmit = e => {
+  e.preventDefault();
+  const q = document.getElementById('question').value.trim();
+  location.assign('/videos/' + (q ? '#buscar=' + encodeURIComponent(q) : ''));
+};
+const share = document.getElementById('shareGuide');
+if (share) share.onclick = async () => {
+  const url = document.querySelector('link[rel="canonical"]').href;
+  try {
+    if (navigator.share) await navigator.share({title:document.title,url});
+    else {
+      await navigator.clipboard.writeText(url);
+      document.getElementById('shared').textContent = 'Link copiado.';
+    }
+  } catch (err) {
+    if (err.name !== 'AbortError') window.prompt('Copie este link',url);
+  }
+};

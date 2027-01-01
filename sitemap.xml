@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.canalrenal.com.br/</loc>
-  </url>
+  <url><loc>https://www.canalrenal.com.br/</loc></url>
   <url><loc>https://www.canalrenal.com.br/videos/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/guias/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/editorial/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/privacidade/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/hemodialise/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/doenca-renal-cronica/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/peso-seco/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/liquidos/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/potassio/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/fistula/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/anemia/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/transplante-renal/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/doacao-de-orgaos/</loc></url>
+  <url><loc>https://www.canalrenal.com.br/direitos-do-paciente-renal/</loc></url>
 </urlset>
