@@ -76,12 +76,33 @@
   el('clearSaved').onclick=()=>{
     if(window.confirm('Remover todos os favoritos deste navegador?')){saved.clear();store();render();}
   };
+  // Capas de texto para os vídeos com quadros pretos ou quase pretos.
+  const textCovers = new Map([
+    ['Dg9EyYZBcrw','Início da diálise'],
+    ['DbLE0dPgCyF','Minha história'],
+    ['DfZShNhhhtH','Tempo de mudança'],
+    ['Dd7rVXUgZBw','O valor da vida'],
+    ['DfnveGcgEdy','Além dos rins'],
+    ['DVcjfBBADcS','Um sim à doação']
+  ]);
   function card(v) {
     const node=document.createElement('article');
     node.className='card';
     node.innerHTML='<a class="thumb" target="_blank" rel="noopener"><div class="poster"><img loading="lazy" decoding="async" alt=""><span aria-hidden="true" class="play"></span></div><div class="info"><small></small><h2></h2><strong class="watch">Ver no Instagram</strong></div></a><div class="meta"><small></small><div class="tools"><button>Copiar link</button><button></button></div></div>';
     node.querySelector('a').href=v.u;
-    node.querySelector('img').src='assets/thumbs/'+v.c+'.jpg';
+    const img=node.querySelector('img');
+    function showCover(){
+      const title=document.createElement('em');
+      title.textContent=textCovers.get(v.c)||v.topic;
+      title.setAttribute('aria-hidden','true');
+      img.parentElement.classList.add('alt-cover');
+      img.replaceWith(title);
+    }
+    if(textCovers.has(v.c)) showCover();
+    else {
+      img.addEventListener('error',showCover,{once:true});
+      img.src='assets/thumbs/'+v.c+'.jpg';
+    }
     node.querySelector('small').textContent=v.topic;
     node.querySelector('h2').textContent=v.t;
     node.querySelector('.meta small').textContent=v.d+' · '+v.v.toLocaleString('pt-BR')+' visualizações';

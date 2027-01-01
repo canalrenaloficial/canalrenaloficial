@@ -161,7 +161,7 @@ window.canalVideos = [
         "busca": "peso seco"
       },
       {
-        "t": "Uma das perguntas que mais recebo é como controlar a sede?",
+        "t": "Como controlar a sede?",
         "d": "24/04/2026",
         "v": 7770,
         "u": "https://www.instagram.com/reel/DXgri0ygCD5/",
@@ -206,7 +206,7 @@ window.canalVideos = [
         "busca": "sede água beber líquido sede quantidade limite hemodiálise"
       },
       {
-        "t": "Você sabe se o seu peso seco está realmente ajustado? 🤔",
+        "t": "Como saber se o peso seco está ajustado?",
         "d": "12/12/2026",
         "v": 10779,
         "u": "https://www.instagram.com/reel/Dg2_1mpAgtf/",
@@ -293,7 +293,7 @@ window.canalVideos = [
         "busca": "sintomas"
       },
       {
-        "t": "🚨 QUEDA DE CABELO NA HEMODIÁLISE: O QUE PODE ESTAR ACONTECENDO?",
+        "t": "Queda de cabelo na hemodiálise: o que pode estar acontecendo?",
         "d": "20/11/2026",
         "v": 4035,
         "u": "https://www.instagram.com/reel/Df9hQXGh2dJ/",
@@ -302,7 +302,7 @@ window.canalVideos = [
         "busca": "sintomas"
       },
       {
-        "t": "Nem todo frio ou tremor durante a hemodiálise deve ser atribuído ao paciente. 🩸",
+        "t": "Frio e tremores durante a hemodiálise",
         "d": "24/08/2026",
         "v": 4231,
         "u": "https://www.instagram.com/reel/Dca79jyAKpd/",
@@ -311,7 +311,7 @@ window.canalVideos = [
         "busca": "sintomas"
       },
       {
-        "t": "Coceira x produtos de limpeza",
+        "t": "Coceira e produtos de limpeza",
         "d": "31/05/2025",
         "v": 461,
         "u": "https://www.instagram.com/reel/DKU5fKyAlo3/",
@@ -320,7 +320,7 @@ window.canalVideos = [
         "busca": "sintomas"
       },
       {
-        "t": "Sobre aspecto e coloração da pele!",
+        "t": "Aspecto e coloração da pele",
         "d": "25/01/2025",
         "v": 334,
         "u": "https://www.instagram.com/reel/DFPwGfauuXv/",
@@ -461,7 +461,7 @@ window.canalVideos = [
         "busca": "fístula"
       },
       {
-        "t": "Sobre caroços de fístula tem como diminuir !?",
+        "t": "É possível diminuir os caroços na fístula?",
         "d": "25/07/2024",
         "v": 522,
         "u": "https://www.instagram.com/reel/C92maCgub0n/",
@@ -470,7 +470,7 @@ window.canalVideos = [
         "busca": "fístula"
       },
       {
-        "t": "Se sua fístula já vazou alguma vez, pega essa dica que ela pode te salvar!",
+        "t": "O que fazer se a fístula vazar?",
         "d": "12/01/2025",
         "v": 408,
         "u": "https://www.instagram.com/reel/DEvrG4UvODe/",
@@ -479,7 +479,7 @@ window.canalVideos = [
         "busca": "fístula"
       },
       {
-        "t": "⚠️ Usar o braço da fístula? ⚠️",
+        "t": "Posso usar o braço da fístula?",
         "d": "24/07/2025",
         "v": 385,
         "u": "https://www.instagram.com/reel/DMf9CocufUv/",
@@ -497,7 +497,7 @@ window.canalVideos = [
         "busca": "fístula"
       },
       {
-        "t": "Fístula vazar durante a sessão",
+        "t": "Vazamento da fístula durante a sessão",
         "d": "15/07/2025",
         "v": 216,
         "u": "https://www.instagram.com/reel/DMIYDkkOSQD/",
@@ -506,7 +506,7 @@ window.canalVideos = [
         "busca": "fístula"
       },
       {
-        "t": "Fístula arteriovenosa - caroços",
+        "t": "Caroços na fístula arteriovenosa",
         "d": "15/07/2025",
         "v": 162,
         "u": "https://www.instagram.com/reel/DMIYkMGuaxS/",
@@ -593,7 +593,7 @@ window.canalVideos = [
         "busca": "reuso capilar"
       },
       {
-        "t": "A prática do reuso é permitida, desde que siga alguns critérios!",
+        "t": "Critérios para o reuso de capilares",
         "d": "13/05/2026",
         "v": 7178,
         "u": "https://www.instagram.com/reel/DYRjxncgSt6/",
@@ -611,7 +611,7 @@ window.canalVideos = [
         "busca": "capilar"
       },
       {
-        "t": "Eu não quero ser o próximo! Precisamos cobrar o fim do reuso!",
+        "t": "Por que cobro o fim do reuso de capilares",
         "d": "04/11/2026",
         "v": 1998,
         "u": "https://www.instagram.com/reel/DfUuTlUpWkL/",
@@ -620,7 +620,7 @@ window.canalVideos = [
         "busca": "reuso capilar"
       },
       {
-        "t": "Você faz a conferência do seu capilar ?",
+        "t": "Você confere seu capilar?",
         "d": "01/09/2025",
         "v": 522,
         "u": "https://www.instagram.com/reel/DOFGGvZjzPM/",
@@ -638,7 +638,7 @@ window.canalVideos = [
         "busca": "reuso capilar"
       },
       {
-        "t": "Com ou sem priming! 🤔",
+        "t": "Hemodiálise com ou sem priming?",
         "d": "18/10/2024",
         "v": 386,
         "u": "https://www.instagram.com/reel/DBQpCbmRWwa/",
@@ -647,7 +647,7 @@ window.canalVideos = [
         "busca": "capilar"
       },
       {
-        "t": "Sobre rompimento da fibra capilar",
+        "t": "Rompimento da fibra do capilar",
         "d": "20/07/2025",
         "v": 129,
         "u": "https://www.instagram.com/reel/DMWfCZNsMbY/",
@@ -681,7 +681,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Pega essa dica: como evitar entrar ar na linha",
+        "t": "Como evitar a entrada de ar na linha",
         "d": "20/07/2025",
         "v": 126,
         "u": "https://www.instagram.com/reel/DMWgGrFspSP/",
@@ -740,7 +740,7 @@ window.canalVideos = [
         "busca": "fósforo"
       },
       {
-        "t": "Kt/V parte 2",
+        "t": "Kt/V – parte 2",
         "d": "05/06/2025",
         "v": 450,
         "u": "https://www.instagram.com/reel/DKhrEQFg971/",
@@ -749,7 +749,7 @@ window.canalVideos = [
         "busca": "kt/v ktv"
       },
       {
-        "t": "Kt/V você sabe o que é? Pra que serve? E como verificar?",
+        "t": "O que é o Kt/V e como verificar o resultado?",
         "d": "02/06/2025",
         "v": 408,
         "u": "https://www.instagram.com/reel/DKbCJtjsFgP/",
@@ -758,7 +758,7 @@ window.canalVideos = [
         "busca": "kt/v ktv"
       },
       {
-        "t": "Kt/V ruim",
+        "t": "Como interpretar um Kt/V baixo?",
         "d": "30/06/2025",
         "v": 321,
         "u": "https://www.instagram.com/reel/DLhXHSggCSb/",
@@ -776,7 +776,7 @@ window.canalVideos = [
         "busca": "fluxo"
       },
       {
-        "t": "Entendendo os parâmetros - Fresenius",
+        "t": "Parâmetros da máquina Fresenius",
         "d": "19/07/2025",
         "v": 443,
         "u": "https://www.instagram.com/reel/DMSzgJluCNL/",
@@ -784,7 +784,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Diálise de perfil viver sabe o que é?",
+        "t": "O que é diálise de perfil?",
         "d": "30/06/2025",
         "v": 338,
         "u": "https://www.instagram.com/reel/DLhXXidAvco/",
@@ -792,16 +792,16 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Fluxo alto na HD CONVENCIONAL",
+        "t": "Fluxo alto na hemodiálise convencional",
         "d": "15/07/2025",
         "v": 269,
         "u": "https://www.instagram.com/reel/DMIZJ6Mue98/",
         "c": "DMIZJ6Mue98",
         "s": 0,
-        "busca": "fluxo"
+        "busca": "fluxo HD"
       },
       {
-        "t": "⚠️ Recirculação ⚠️",
+        "t": "Recirculação na hemodiálise",
         "d": "24/07/2025",
         "v": 262,
         "u": "https://www.instagram.com/reel/DMf8zUKuyKx/",
@@ -809,7 +809,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Fluxo bomba X painel máquina fresenius",
+        "t": "Fluxo da bomba e painel da máquina Fresenius",
         "d": "19/07/2025",
         "v": 115,
         "u": "https://www.instagram.com/reel/DMSw8FbO3Fg/",
@@ -818,7 +818,7 @@ window.canalVideos = [
         "busca": "fluxo"
       },
       {
-        "t": "Fluxo muito alto tem indicações apenas em alguns casos!",
+        "t": "Quando se indica um fluxo mais alto?",
         "d": "19/07/2025",
         "v": 104,
         "u": "https://www.instagram.com/reel/DMSxr4zuugK/",
@@ -827,7 +827,7 @@ window.canalVideos = [
         "busca": "fluxo"
       },
       {
-        "t": "Fluxo do rolete e da tela porque da diferença parte 1",
+        "t": "Fluxo do rolete e valor na tela – parte 1",
         "d": "19/07/2025",
         "v": 94,
         "u": "https://www.instagram.com/reel/DMSyXNYuEgd/",
@@ -921,16 +921,16 @@ window.canalVideos = [
         "busca": "PTH"
       },
       {
-        "t": "Porque as vezes o sevelamer parece não fazer efeito?",
+        "t": "Por que às vezes o sevelâmer parece não fazer efeito?",
         "d": "04/04/2026",
         "v": 2968,
         "u": "https://www.instagram.com/reel/DWuc-ByD2af/",
         "c": "DWuc-ByD2af",
         "s": 0,
-        "busca": "fósforo"
+        "busca": "fósforo sevelamer"
       },
       {
-        "t": "Fósforo alto = PTH alto você sabe porque !?",
+        "t": "Qual a relação entre fósforo alto e PTH alto?",
         "d": "22/03/2025",
         "v": 781,
         "u": "https://www.instagram.com/reel/DHg2WqEui2D/",
@@ -939,7 +939,7 @@ window.canalVideos = [
         "busca": "PTH fósforo"
       },
       {
-        "t": "Sobre PTH e suas consequências quando tratado de maneira correta!",
+        "t": "PTH e os efeitos do tratamento",
         "d": "23/10/2024",
         "v": 446,
         "u": "https://www.instagram.com/reel/DBfBE8zOqSu/",
@@ -948,7 +948,7 @@ window.canalVideos = [
         "busca": "PTH"
       },
       {
-        "t": "Se você tem o FÓSFORO ALTO E O PTH ALTO não tome carbonato de cálcio.",
+        "t": "Carbonato de cálcio, fósforo alto e PTH alto",
         "d": "07/12/2025",
         "v": 382,
         "u": "https://www.instagram.com/reel/DR-TPJgj3fX/",
@@ -957,7 +957,7 @@ window.canalVideos = [
         "busca": "PTH fósforo"
       },
       {
-        "t": "TRATAMENTO DE PTH",
+        "t": "Tratamento das alterações do PTH",
         "d": "29/04/2025",
         "v": 277,
         "u": "https://www.instagram.com/reel/DJDCGUfvuNo/",
@@ -966,7 +966,7 @@ window.canalVideos = [
         "busca": "PTH"
       },
       {
-        "t": "Breve explicação sobre PTH 🦴",
+        "t": "O que é o paratormônio (PTH)?",
         "d": "18/10/2024",
         "v": 265,
         "u": "https://www.instagram.com/reel/DBR4uEXhRDP/",
@@ -975,7 +975,7 @@ window.canalVideos = [
         "busca": "PTH"
       },
       {
-        "t": "Dores ósseas por PTH",
+        "t": "Dores ósseas e PTH",
         "d": "19/07/2025",
         "v": 221,
         "u": "https://www.instagram.com/reel/DMSxFONOM9f/",
@@ -984,7 +984,7 @@ window.canalVideos = [
         "busca": "PTH"
       },
       {
-        "t": "Doença mineral óssea por intoxicação por alumínio",
+        "t": "Intoxicação por alumínio e doença mineral óssea",
         "d": "24/10/2024",
         "v": 183,
         "u": "https://www.instagram.com/reel/DBhKesHyXlB/",
@@ -992,7 +992,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "ZEMPLAR X CALCITRIOL",
+        "t": "Zemplar e calcitriol",
         "d": "22/07/2025",
         "v": 175,
         "u": "https://www.instagram.com/reel/DMbR9NTOjYd/",
@@ -1001,34 +1001,34 @@ window.canalVideos = [
         "busca": "PTH"
       },
       {
-        "t": "Carbonato de cálcio em pó para reposição pós ptx.",
+        "t": "Carbonato de cálcio em pó após a cirurgia das paratireoides",
         "d": "12/12/2026",
         "v": 5576,
         "u": "https://www.instagram.com/reel/Dg2zWXGh0VQ/",
         "c": "Dg2zWXGh0VQ",
         "s": 0,
-        "busca": "PTH"
+        "busca": "PTH PTX"
       },
       {
-        "t": "Cirurgia das paratireoides (PTX) · Parte 2",
+        "t": "Cirurgia das paratireoides – parte 2",
         "d": "19/07/2026",
         "v": 2478,
         "u": "https://www.instagram.com/reel/Da-oqTjAMIg/",
         "c": "Da-oqTjAMIg",
         "s": 0,
-        "busca": "PTH"
+        "busca": "PTH PTX"
       },
       {
-        "t": "Sobre a cirurgia da remoção das paratireoides (ptx)",
+        "t": "Cirurgia para retirada das paratireoides",
         "d": "30/04/2025",
         "v": 206,
         "u": "https://www.instagram.com/reel/DJFH-uYuLnJ/",
         "c": "DJFH-uYuLnJ",
         "s": 0,
-        "busca": "PTH"
+        "busca": "PTH PTX"
       },
       {
-        "t": "Alcoolização das glândulas da paratireoides.",
+        "t": "Alcoolização das paratireoides",
         "d": "11/05/2025",
         "v": 271,
         "u": "https://www.instagram.com/reel/DJiKiG4O77e/",
@@ -1061,7 +1061,7 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "Você tem dificuldade de abrir ampola? Assista esse vídeo!",
+        "t": "Dificuldade para abrir ampolas",
         "d": "12/07/2026",
         "v": 4924,
         "u": "https://www.instagram.com/reel/Dasxmn0uchv/",
@@ -1079,7 +1079,7 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "Nem todo paciente renal precisa de suplemento.",
+        "t": "Todo paciente renal precisa de suplemento?",
         "d": "22/07/2026",
         "v": 4678,
         "u": "https://www.instagram.com/reel/DbHYvSjgycv/",
@@ -1088,7 +1088,7 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "A vitamina C vai muito além de apenas imunomodulador.",
+        "t": "O papel da vitamina C além da imunidade",
         "d": "17/04/2026",
         "v": 4031,
         "u": "https://www.instagram.com/reel/DXOe3wdjr9Q/",
@@ -1115,13 +1115,13 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "Mounjaro (tirzepatida) na DRC o que você precisa saber!",
+        "t": "Mounjaro (tirzepatida) e doença renal crônica",
         "d": "10/07/2026",
         "v": 2670,
         "u": "https://www.instagram.com/reel/DanAx0aAw7E/",
         "c": "DanAx0aAw7E",
         "s": 0,
-        "busca": "medicamento"
+        "busca": "medicamento DRC"
       },
       {
         "t": "Creatina e suplementação",
@@ -1133,7 +1133,7 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "Medicamentos fotossensíveis, e Noripurum, entenda!",
+        "t": "Noripurum e medicamentos sensíveis à luz",
         "d": "13/02/2026",
         "v": 709,
         "u": "https://www.instagram.com/reel/DUuIEuFgHJb/",
@@ -1142,7 +1142,7 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "Sobre armazenamento de medicamentos! 💉",
+        "t": "Como armazenar medicamentos",
         "d": "10/02/2025",
         "v": 315,
         "u": "https://www.instagram.com/reel/DF5mtZFPOx4/",
@@ -1151,7 +1151,7 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "Voce já tomou medicamento pra verme!?",
+        "t": "Você já tomou remédio para vermes?",
         "d": "06/05/2025",
         "v": 213,
         "u": "https://www.instagram.com/reel/DJVi3AAOoMq/",
@@ -1169,7 +1169,7 @@ window.canalVideos = [
         "busca": "medicamento"
       },
       {
-        "t": "Antibióticos 3x na semana",
+        "t": "Antibióticos três vezes por semana",
         "d": "07/07/2025",
         "v": 80,
         "u": "https://www.instagram.com/reel/DL03BYLszDm/",
@@ -1202,7 +1202,7 @@ window.canalVideos = [
     "tema": "Anemia, ferro e eritropoetina",
     "videos": [
       {
-        "t": "Sobre a efetividade da eritropoetina 1ml",
+        "t": "Eficácia da eritropoetina de 1 mL",
         "d": "28/11/2024",
         "v": 532,
         "u": "https://www.instagram.com/reel/DC7-71ouHZD/",
@@ -1211,16 +1211,16 @@ window.canalVideos = [
         "busca": "anemia"
       },
       {
-        "t": "Sobre eritropoetina aplicação SC (subcutânea)",
+        "t": "Aplicação subcutânea de eritropoetina",
         "d": "14/05/2025",
         "v": 170,
         "u": "https://www.instagram.com/reel/DJqFG9nA0p4/",
         "c": "DJqFG9nA0p4",
         "s": 0,
-        "busca": "anemia"
+        "busca": "anemia SC"
       },
       {
-        "t": "Usar Eritropoetina com outras finalidades!",
+        "t": "Outros usos da eritropoetina",
         "d": "20/07/2025",
         "v": 166,
         "u": "https://www.instagram.com/reel/DMWez4nspgr/",
@@ -1229,7 +1229,7 @@ window.canalVideos = [
         "busca": "anemia"
       },
       {
-        "t": "Você já se aplicou eritropetina? Quando você se aplica dói mais ou dói menos ?",
+        "t": "Aplicar a própria eritropoetina dói mais ou menos?",
         "d": "05/07/2026",
         "v": 4371,
         "u": "https://www.instagram.com/reel/Daat-JMAdKf/",
@@ -1271,7 +1271,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Vacina X painel parte 2",
+        "t": "Vacina e painel de anticorpos – parte 2",
         "d": "15/07/2025",
         "v": 84,
         "u": "https://www.instagram.com/reel/DMIZiyyOWiG/",
@@ -1280,7 +1280,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Vacina baixar painel?",
+        "t": "A vacina pode baixar o painel de anticorpos?",
         "d": "15/07/2025",
         "v": 68,
         "u": "https://www.instagram.com/reel/DMIX9EYOk_B/",
@@ -1289,7 +1289,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Vacina X painel",
+        "t": "Vacina e painel de anticorpos",
         "d": "15/07/2025",
         "v": 64,
         "u": "https://www.instagram.com/reel/DMIYXBMODsN/",
@@ -1298,7 +1298,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "O Ministério da Saúde não respondeu. E a gente continua esperando. 🤡",
+        "t": "À espera de uma resposta do Ministério da Saúde",
         "d": "16/12/2026",
         "v": 9971,
         "u": "https://www.instagram.com/reel/DhAXy8WgiaU/",
@@ -1307,7 +1307,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Transplante não falha só por compatibilidade.",
+        "t": "Transplante e fatores além da compatibilidade",
         "d": "03/05/2026",
         "v": 9429,
         "u": "https://www.instagram.com/reel/DX5BHcDAM0r/",
@@ -1325,7 +1325,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Você está na fila do transplante renal e ainda não sabe o que é o RGCT?",
+        "t": "O que é o RGCT na fila de transplante renal?",
         "d": "13/07/2026",
         "v": 4955,
         "u": "https://www.instagram.com/reel/Dav7nKTgvGX/",
@@ -1370,7 +1370,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Uma ligação pode transformar anos de espera em esperança.",
+        "t": "A ligação tão esperada na fila do transplante",
         "d": "28/12/2026",
         "v": 2025,
         "u": "https://www.instagram.com/reel/Dhgsvh4goUK/",
@@ -1388,7 +1388,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Rim biônico x xenotransplante",
+        "t": "Rim biônico e xenotransplante",
         "d": "22/01/2026",
         "v": 690,
         "u": "https://www.instagram.com/reel/DT1axQrACF2/",
@@ -1433,7 +1433,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Será que o própolis pode acabar com seu painel?🤔",
+        "t": "A própolis pode alterar o painel de anticorpos?",
         "d": "23/11/2025",
         "v": 430,
         "u": "https://www.instagram.com/reel/DRZ_FrcgAYR/",
@@ -1460,13 +1460,13 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "HDF baixa painel?",
+        "t": "A hemodiafiltração pode baixar o painel de anticorpos?",
         "d": "15/07/2025",
         "v": 159,
         "u": "https://www.instagram.com/reel/DMIZDL7Oz92/",
         "c": "DMIZDL7Oz92",
         "s": 0,
-        "busca": "transplante"
+        "busca": "transplante HDF"
       },
       {
         "t": "Prioridade de menores de idade na fila de transplante",
@@ -1478,7 +1478,7 @@ window.canalVideos = [
         "busca": "transplante"
       },
       {
-        "t": "Transfusão sanguínea X painel",
+        "t": "Transfusão de sangue e painel de anticorpos",
         "d": "19/07/2025",
         "v": 89,
         "u": "https://www.instagram.com/reel/DMSx-TrOVYs/",
@@ -1502,7 +1502,7 @@ window.canalVideos = [
         "busca": "doação de órgãos"
       },
       {
-        "t": "Um SIM pode devolver o fôlego, a visão, o tempo e o futuro. 💚",
+        "t": "O que um “sim” à doação de órgãos pode devolver",
         "d": "02/09/2026",
         "v": 4999,
         "u": "https://www.instagram.com/reel/DcyGY-1gZOd/",
@@ -1511,7 +1511,7 @@ window.canalVideos = [
         "busca": "doação de órgãos"
       },
       {
-        "t": "Um “sim” pode terminar uma história e começar várias outras.",
+        "t": "Doação de órgãos: quando uma história dá início a outras",
         "d": "16/08/2026",
         "v": 4237,
         "u": "https://www.instagram.com/reel/DcH8UIfAInK/",
@@ -1520,7 +1520,7 @@ window.canalVideos = [
         "busca": "doação de órgãos"
       },
       {
-        "t": "Um SIM pode mudar a vida de muitas pessoas! 💚",
+        "t": "Como um “sim” à doação pode mudar várias vidas",
         "d": "03/03/2026",
         "v": 1859,
         "u": "https://www.instagram.com/reel/DVcjfBBADcS/",
@@ -1538,7 +1538,7 @@ window.canalVideos = [
         "busca": "doação de órgãos"
       },
       {
-        "t": "Comenta aí você é doador de órgãos?",
+        "t": "Você é doador de órgãos?",
         "d": "07/07/2025",
         "v": 591,
         "u": "https://www.instagram.com/reel/DL021lSs2ZS/",
@@ -1571,13 +1571,13 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "Doença renal, inclusão e reconhecimento como PCD",
+        "t": "Doença renal e reconhecimento como pessoa com deficiência",
         "d": "27/09/2025",
         "v": 3513,
         "u": "https://www.instagram.com/reel/DPIFj7cgMtW/",
         "c": "DPIFj7cgMtW",
         "s": 0,
-        "busca": "direitos"
+        "busca": "direitos PCD"
       },
       {
         "t": "Paciente renal tem direito a estacionamento prioritário?",
@@ -1598,7 +1598,7 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "Quanto vale a vida de um paciente renal ? R$700,00 seria um valor justo pra você !?",
+        "t": "Quanto vale a vida de um paciente renal? O debate sobre R$ 700",
         "d": "30/09/2026",
         "v": 8030,
         "u": "https://www.instagram.com/reel/Dd7rVXUgZBw/",
@@ -1607,7 +1607,7 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "21 de Setembro dia nacional da luta de pessoas com deficiência 💚♿️",
+        "t": "21 de setembro: Dia Nacional de Luta da Pessoa com Deficiência",
         "d": "21/09/2026",
         "v": 5913,
         "u": "https://www.instagram.com/reel/DdkW6QRg_z6/",
@@ -1616,13 +1616,13 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "🚨 VAGA PARA PCD NÃO É ESTACIONAMENTO DE CONVENIÊNCIA!",
+        "t": "Respeito às vagas reservadas a pessoas com deficiência",
         "d": "03/12/2026",
         "v": 4010,
         "u": "https://www.instagram.com/reel/DgfTNfZgp_Z/",
         "c": "DgfTNfZgp_Z",
         "s": 0,
-        "busca": "direitos"
+        "busca": "direitos PCD"
       },
       {
         "t": "Direitos básicos dos pacientes",
@@ -1634,7 +1634,7 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "Não há como ganhar direitos de fato sem união e exposição!",
+        "t": "A união dos pacientes na conquista de direitos",
         "d": "01/12/2026",
         "v": 2997,
         "u": "https://www.instagram.com/reel/DgakDpPAmoX/",
@@ -1643,7 +1643,7 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "Repasse ao SUS atrasado!",
+        "t": "Atraso no repasse ao SUS",
         "d": "06/02/2025",
         "v": 1158,
         "u": "https://www.instagram.com/reel/DFvYubavN1a/",
@@ -1652,7 +1652,7 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "Vídeo sobre reajustes da tabela SUS, E a quem você da palco nada redes sociais.",
+        "t": "Reajustes da tabela do SUS e o papel das redes sociais",
         "d": "20/02/2026",
         "v": 777,
         "u": "https://www.instagram.com/reel/DU-gWcIABMD/",
@@ -1670,7 +1670,7 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "A hemodiálise não pode parar e sua voz é importante que para que isso não aconteça!",
+        "t": "A voz dos pacientes na defesa da hemodiálise",
         "d": "17/11/2026",
         "v": 4925,
         "u": "https://www.instagram.com/reel/Df2_XluAmQM/",
@@ -1679,7 +1679,7 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "Serviço de hemodiálise nega atender que paciente sob a alegação dele estar \"internado\" na UPA",
+        "t": "Relato de recusa de hemodiálise durante atendimento na UPA",
         "d": "08/12/2025",
         "v": 721,
         "u": "https://www.instagram.com/reel/DSBhlmtAL6m/",
@@ -1688,16 +1688,16 @@ window.canalVideos = [
         "busca": "direitos"
       },
       {
-        "t": "Paciente renal é considerado PCD? 🤔",
+        "t": "O paciente renal é considerado pessoa com deficiência?",
         "d": "14/04/2025",
         "v": 472,
         "u": "https://www.instagram.com/reel/DIc3RIWOtfq/",
         "c": "DIc3RIWOtfq",
         "s": 0,
-        "busca": "direitos"
+        "busca": "direitos PCD"
       },
       {
-        "t": "Cartão de estacionamento prioritário!",
+        "t": "Cartão de estacionamento prioritário",
         "d": "17/04/2025",
         "v": 464,
         "u": "https://www.instagram.com/reel/DIj9ZF1hp45/",
@@ -1792,7 +1792,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "A nossas vidas estão nas mãos das profissionais da saúde!",
+        "t": "A responsabilidade de quem cuida da nossa saúde",
         "d": "30/08/2025",
         "v": 961,
         "u": "https://www.instagram.com/reel/DN-2L9KgEd8/",
@@ -1800,7 +1800,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Enamed, você teria coragem de ser o primeiro paciente?",
+        "t": "Enamed: você aceitaria ser o primeiro paciente?",
         "d": "22/01/2026",
         "v": 565,
         "u": "https://www.instagram.com/reel/DT1aR9ugHvb/",
@@ -1824,7 +1824,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Nem sempre é por amor as vezes é pela necessidade!",
+        "t": "Trabalhar por amor ou por necessidade?",
         "d": "22/07/2025",
         "v": 149,
         "u": "https://www.instagram.com/reel/DMbRjMcOSGO/",
@@ -1862,7 +1862,7 @@ window.canalVideos = [
     "tema": "Doença renal, prevenção e pesquisas",
     "videos": [
       {
-        "t": "Se tem alguma doença renal esse vídeo é pra você!",
+        "t": "Uma mensagem para quem tem doença renal",
         "d": "24/07/2024",
         "v": 4504,
         "u": "https://www.instagram.com/reel/C9zPq4bO-Dv/",
@@ -1871,7 +1871,7 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Você perdeu os rins porque não bebia água? Será?",
+        "t": "Beber pouca água explica a perda da função renal?",
         "d": "31/03/2026",
         "v": 27598,
         "u": "https://www.instagram.com/reel/DWjdnXzAKYQ/",
@@ -1880,7 +1880,7 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Sair do tratamento substitutivo sem transplante, tem como?",
+        "t": "É possível sair da terapia renal substitutiva sem transplante?",
         "d": "30/06/2025",
         "v": 259,
         "u": "https://www.instagram.com/reel/DLhV5ZAAoIj/",
@@ -1889,7 +1889,7 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "“Síndrome cardíaca renal metabólica” você sabe o que é isso!?",
+        "t": "O que é a síndrome cardiovascular-renal-metabólica?",
         "d": "13/10/2026",
         "v": 3380,
         "u": "https://www.instagram.com/reel/DecsitOA8o6/",
@@ -1898,7 +1898,7 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Você sabe quanto da função renal você tem preservado?",
+        "t": "Quanto da sua função renal está preservada?",
         "d": "16/04/2026",
         "v": 3125,
         "u": "https://www.instagram.com/reel/DXMcDeYAM0x/",
@@ -1925,13 +1925,13 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Você confiaria sua saúde em uma resposta da IA? Antes de responder, assista a este vídeo.👀",
+        "t": "Você confiaria sua saúde a uma resposta da inteligência artificial?",
         "d": "06/08/2026",
         "v": 2392,
         "u": "https://www.instagram.com/reel/DbtrtWCA1UE/",
         "c": "DbtrtWCA1UE",
         "s": 0,
-        "busca": "DRC doença renal"
+        "busca": "DRC doença renal IA"
       },
       {
         "t": "O risco de gerar falsas expectativas",
@@ -1952,13 +1952,13 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Insuficiência renal da DRC",
+        "t": "Insuficiência renal e doença renal crônica",
         "d": "29/11/2025",
         "v": 710,
         "u": "https://www.instagram.com/reel/DRqD5RSj2L5/",
         "c": "DRqD5RSj2L5",
         "s": 0,
-        "busca": "DRC doença renal"
+        "busca": "DRC doença renal DRC"
       },
       {
         "t": "A doença renal crônica pode ser silenciosa?",
@@ -1970,7 +1970,7 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Sobre expectativa de vida de um paciente renal em diálise! Vídeo gravado sábado 13/12/2025",
+        "t": "Expectativa de vida de quem faz diálise",
         "d": "14/12/2025",
         "v": 659,
         "u": "https://www.instagram.com/reel/DSP3a9TAEV5/",
@@ -1979,7 +1979,7 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Sobre cálculos renais!",
+        "t": "Cálculos renais",
         "d": "24/07/2024",
         "v": 509,
         "u": "https://www.instagram.com/reel/C9zSGPXOqcO/",
@@ -1988,13 +1988,13 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "IRC doença terminal!? 🤔",
+        "t": "A insuficiência renal crônica é uma doença terminal?",
         "d": "24/12/2024",
         "v": 423,
         "u": "https://www.instagram.com/reel/DD-jMG1BBp-/",
         "c": "DD-jMG1BBp-",
         "s": 0,
-        "busca": "DRC doença renal"
+        "busca": "DRC doença renal IRC"
       },
       {
         "t": "Pesquisas sobre doença renal crônica",
@@ -2015,7 +2015,7 @@ window.canalVideos = [
         "busca": "DRC doença renal"
       },
       {
-        "t": "Pessoas negras tende a ter que sangue mais grosso?",
+        "t": "Raça e viscosidade do sangue: uma dúvida de paciente",
         "d": "04/12/2025",
         "v": 444,
         "u": "https://www.instagram.com/reel/DR2ZISmAHLj/",
@@ -2057,7 +2057,7 @@ window.canalVideos = [
         "busca": "diálise"
       },
       {
-        "t": "O que o paciente renal precisa além de motivação?",
+        "t": "Além de motivação, do que o paciente renal precisa?",
         "d": "14/05/2026",
         "v": 6126,
         "u": "https://www.instagram.com/reel/DYVFlq8ALKB/",
@@ -2102,13 +2102,13 @@ window.canalVideos = [
         "busca": "diálise"
       },
       {
-        "t": "Diante tatuagem e IRC, pode ou não pode fazer !?",
+        "t": "Quem tem doença renal crônica pode fazer tatuagem?",
         "d": "25/01/2025",
         "v": 408,
         "u": "https://www.instagram.com/reel/DFQVCNWuf-H/",
         "c": "DFQVCNWuf-H",
         "s": 0,
-        "busca": "diálise"
+        "busca": "diálise IRC"
       },
       {
         "t": "Minha experiência com o início da hemodiálise",
@@ -2120,7 +2120,7 @@ window.canalVideos = [
         "busca": "diálise"
       },
       {
-        "t": "Diálise peritoneal X problemas cardíacos",
+        "t": "Diálise peritoneal e problemas cardíacos",
         "d": "07/07/2025",
         "v": 160,
         "u": "https://www.instagram.com/reel/DL03NJhMm_p/",
@@ -2200,7 +2200,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "O doença renal é algo que vai muito além de perder os rins!",
+        "t": "A doença renal vai além da perda da função dos rins",
         "d": "11/11/2026",
         "v": 4763,
         "u": "https://www.instagram.com/reel/DfnveGcgEdy/",
@@ -2208,7 +2208,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "O que mais além do tempo !?",
+        "t": "O que mais importa além do tempo?",
         "d": "05/10/2026",
         "v": 4094,
         "u": "https://www.instagram.com/reel/DeIbJdlAtnx/",
@@ -2216,7 +2216,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "As vezes o fardo é pesado, eu sei mas desistir não pode ser uma opção!",
+        "t": "Quando o tratamento pesa: uma mensagem de apoio",
         "d": "10/11/2026",
         "v": 4057,
         "u": "https://www.instagram.com/reel/Dfkq8PxAq4O/",
@@ -2224,7 +2224,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Se tivesse mais 5 minutos com alguém, o que você diria?.",
+        "t": "Se tivesse mais cinco minutos com alguém, o que você diria?",
         "d": "13/08/2026",
         "v": 3870,
         "u": "https://www.instagram.com/reel/Db_-lCYAbr5/",
@@ -2232,7 +2232,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Depois da minha cirurgia cardíaca, aconteceu uma das experiências mais surreais da minha vida.",
+        "t": "Uma experiência inesperada após minha cirurgia cardíaca",
         "d": "08/08/2026",
         "v": 3761,
         "u": "https://www.instagram.com/reel/Dbyg3Yigvt3/",
@@ -2240,7 +2240,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Não se cobre tanto e pare de viver no automático!",
+        "t": "Autocobrança e a vida no automático",
         "d": "12/09/2026",
         "v": 3575,
         "u": "https://www.instagram.com/reel/DdL-niGAr2A/",
@@ -2256,7 +2256,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Está vendo aquela pessoa no espelho!?",
+        "t": "Quem você vê no espelho?",
         "d": "10/09/2026",
         "v": 1898,
         "u": "https://www.instagram.com/reel/DdH4608JzhF/",
@@ -2272,7 +2272,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Vida pessoal X vida profissional",
+        "t": "Vida pessoal e vida profissional",
         "d": "22/07/2025",
         "v": 287,
         "u": "https://www.instagram.com/reel/DMbSWE1OqHC/",
@@ -2296,7 +2296,7 @@ window.canalVideos = [
         "s": 1
       },
       {
-        "t": "Nem toda cicatriz da hemodiálise está no braço.",
+        "t": "Nem toda cicatriz da hemodiálise está no braço",
         "d": "30/07/2026",
         "v": 12940,
         "u": "https://www.instagram.com/reel/DbcGivOAv-3/",
@@ -2320,7 +2320,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Todo paciente renal perdeu alguma coisa pelo caminho.",
+        "t": "O que perdemos pelo caminho com a doença renal",
         "d": "12/08/2026",
         "v": 7998,
         "u": "https://www.instagram.com/reel/Db8AXuXgzRC/",
@@ -2336,7 +2336,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Existe tenho um medo que creio que muitos pacientes passam ou já passaram por isso ❤️‍🩹",
+        "t": "Um medo que compartilho com outros pacientes",
         "d": "02/08/2026",
         "v": 4939,
         "u": "https://www.instagram.com/reel/Dbio3jFgflV/",
@@ -2344,7 +2344,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Vou ter muito conteúdo pra aqui sobre essa internação,",
+        "t": "Relatos da minha internação",
         "d": "19/06/2026",
         "v": 4732,
         "u": "https://www.instagram.com/reel/DZxdprlApzu/",
@@ -2360,7 +2360,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Última sessão de 2025, espero que todos tenham um bom ano novo e com muita resiliência!",
+        "t": "Última sessão de 2025 e uma mensagem de Ano-Novo",
         "d": "31/12/2025",
         "v": 1691,
         "u": "https://www.instagram.com/reel/DS7zdOqgIOd/",
@@ -2384,7 +2384,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Feliz pascoa a todos 🙏🏻",
+        "t": "Uma mensagem de Páscoa",
         "d": "20/04/2025",
         "v": 262,
         "u": "https://www.instagram.com/reel/DIrZjLfu3-6/",
@@ -2392,7 +2392,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Para pacientes e pessoas no geral.",
+        "t": "Uma mensagem para pacientes e para a comunidade",
         "d": "19/10/2024",
         "v": 415,
         "u": "https://www.instagram.com/reel/DBTliHJu00R/",
@@ -2400,7 +2400,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Talvez você esteja gastando suas energias com coisas erradas!",
+        "t": "Onde você está gastando sua energia?",
         "d": "19/10/2026",
         "v": 4168,
         "u": "https://www.instagram.com/reel/DesoZWHAZtc/",
@@ -2431,7 +2431,7 @@ window.canalVideos = [
     "tema": "Outros vídeos e reflexões",
     "videos": [
       {
-        "t": "O link está na no no shop da rede vizinha corre lá! Valeu!",
+        "t": "Onde encontrar o link da loja",
         "d": "19/10/2025",
         "v": 567,
         "u": "https://www.instagram.com/reel/DQAA2tDgLT_/",
@@ -2455,7 +2455,7 @@ window.canalVideos = [
         "s": 0
       },
       {
-        "t": "Mudança de protocolo não precisa ser um bicho de sete cabeças.",
+        "t": "Como lidar com uma mudança de protocolo",
         "d": "06/12/2026",
         "v": 6900,
         "u": "https://www.instagram.com/reel/DgnQbT4JY4L/",
