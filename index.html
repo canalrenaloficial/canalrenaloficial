@@ -73,12 +73,45 @@
 <meta name="theme-color" content="#06231A">
 <link rel="stylesheet" href="portal.css">
 <script defer src="portal.js"></script>
+<style>
+/* Mural do Canal Renal */
+@media (min-width:1041px) and (max-width:1210px){
+  header #links{gap:12px;font-size:.88rem}
+}
+#mural{background:var(--paper);color:var(--ink)}
+#mural h2{max-width:26ch;color:var(--forest);margin-bottom:28px}
+.mural-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,46px);align-items:start}
+.mural-box{padding:clamp(18px,3vw,34px);border:1px solid var(--line);background:white;border-radius:20px;box-shadow:0 8px 26px #06231a0a}
+#mural h3{margin-bottom:16px;color:var(--forest)}
+#mural .mural-hint{color:var(--secondary);font-size:.94rem;line-height:1.5;margin-top:12px}
+#mural .mural-quote{font:700 4rem/.7 Georgia,serif;color:var(--leaf);display:block;margin:12px 0 0}
+#mural-text,#mural-full{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#mural-text{max-height:16em;overflow-y:auto;font-size:1.09rem;margin-bottom:14px}
+#mural-controls{border-top:1px solid var(--line);padding-top:16px;margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#mural-controls button{min-width:44px;padding:7px 10px;color:var(--leaf)}
+#mural input[type=text],#mural textarea{display:block;max-width:100%;width:100%;font:inherit;color:inherit;border:1px solid #82958c;border-radius:9px;background:#fff;padding:10px 12px;margin-top:6px}
+#mural textarea{resize:vertical;min-height:9em}
+#mural label{display:block;margin-top:15px;font-weight:600}
+#mural label.mural-consent{display:flex;gap:10px;font-weight:400;line-height:1.45}
+#mural-consent{width:20px;height:20px;flex:none;margin:2px 0;accent-color:var(--leaf)}
+#mural-count{display:block;text-align:right;color:var(--secondary);font-size:.9rem}
+#mural-submit{margin-top:18px;width:100%}
+#mural-submit:disabled{opacity:.7;cursor:wait}
+#mural-status:not(:empty){margin-top:14px;font-weight:600}
+#mural-status.error{color:#913a21}
+#mural-dialog{width:min(620px,92vw);max-height:85vh;max-height:85dvh;text-align:left;padding:20px}
+#mural-dialog[open]{display:flex;flex-direction:column}
+#mural-dialog h3{margin:0;flex:1}
+#mural-dialog button{width:auto;margin:0}
+#mural-full{overflow-y:auto;overscroll-behavior:contain;padding:4px 6px;margin-bottom:0}
+@media(max-width:800px){.mural-layout{grid-template-columns:1fr}}
+</style>
 </head><body id="topo"><a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="wrap row">
 <a class="brand" href="./">Canal <span>Renal</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links">☰ Menu</button>
 <nav id="links" aria-label="Principal">
-<a href="videos/">Vídeos</a><a href="#historia">Minha história</a><a href="#doacao">Doação de órgãos</a><a href="#camisetas">Camisetas</a><a href="#ebooks">E-books</a><a class="pill" href="#grupo">Grupo no WhatsApp</a>
+<a href="videos/">Vídeos</a><a href="#historia">Minha história</a><a href="#doacao">Doação de órgãos</a><a href="#camisetas">Camisetas</a><a href="#ebooks">E-books</a><a href="#mural">Mural</a><a class="pill" href="#grupo">Grupo no WhatsApp</a>
 </nav></div></header><main id="conteudo"><section class="hero">
     <div class="wrap">
       <div class="hero-grid">
@@ -128,6 +161,54 @@
             <li>Nada de foto na máquina nem mensagem fora do tema</li>
           </ul></details></div>
 <a class="btn btn-green" target="_blank" rel="noopener" href="https://chat.whatsapp.com/DFjEh2R04MR18Xx4fpFJDu">Entrar no grupo ↗</a></div></section>
+<section id="mural" aria-labelledby="mural-title">
+  <div class="wrap">
+    <p class="cargo">Mural do Canal Renal</p>
+    <!-- TEMA DO MURAL: altere somente o título abaixo. O campo oculto tema é preenchido automaticamente. -->
+    <h2 id="mural-title">Como você está se sentindo no tratamento hoje?</h2>
+    <div class="mural-layout">
+      <div>
+        <div class="mural-box" id="mural-reader" role="region" aria-label="Relatos anônimos" aria-roledescription="carrossel">
+          <h3>Relatos da comunidade</h3>
+          <span class="mural-quote" aria-hidden="true">“</span>
+          <p id="mural-text" tabindex="0">Carregando relatos…</p>
+          <button id="mural-read" type="button" aria-haspopup="dialog" hidden>Ler relato completo</button>
+          <div id="mural-controls" hidden>
+            <button type="button" id="mural-prev" aria-label="Relato anterior">←</button>
+            <span id="mural-position"></span>
+            <button type="button" id="mural-pause">Pausar</button>
+            <button type="button" id="mural-next" aria-label="Próximo relato">→</button>
+          </div>
+        </div>
+        <p class="mural-hint">Você pode desabafar, agradecer ou deixar uma palavra para outro paciente. Evite nomes, contatos e detalhes que identifiquem você, outras pessoas ou clínicas.</p>
+        <p class="mural-hint">O Mural não é monitorado em tempo real e não oferece atendimento de emergência.</p>
+      </div>
+      <form id="mural-form" class="mural-box" method="post" autocomplete="off"
+        action="https://script.google.com/macros/s/AKfycbwEhdFYNckzNvQNBThoZRN295MuEdyZPnU1TqoiOMoZl6OX_I8SBD4N08nApLuGp6Po/exec">
+        <h3>Escreva seu relato</h3>
+        <p class="mural-hint" id="mural-privacy">Seu relato é anônimo. O nome é opcional e, mesmo se você escrever, ele não aparece no site. Nada é publicado sem aprovação. Depois que o responsável pelo Canal Renal aprovar, o texto aparecerá no Mural.</p>
+        <input type="hidden" name="tema">
+        <input type="hidden" name="origem" value="mural">
+        <label for="mural-name">Seu nome (opcional)</label>
+        <input id="mural-name" maxlength="150" type="text" name="nome" aria-describedby="mural-privacy">
+        <label for="mural-story">Seu relato</label>
+        <textarea id="mural-story" name="relato" required rows="5" maxlength="2000" aria-describedby="mural-count"></textarea>
+        <span id="mural-count">0 / 2.000 caracteres</span>
+        <div hidden aria-hidden="true"><input id="mural-extra" type="text" autocomplete="off" tabindex="-1" aria-label="Deixe em branco"></div>
+        <label class="mural-consent"><input type="checkbox" id="mural-consent" required>
+          <span>Autorizo o Canal Renal a guardar meu envio para análise e publicar o relato sem meu nome, se aprovado.</span>
+        </label>
+        <button class="btn" type="submit" id="mural-submit" disabled>Enviar relato</button>
+        <noscript>Ative o JavaScript para enviar seu relato.</noscript>
+        <p role="status" aria-live="polite" id="mural-status"></p>
+      </form>
+    </div>
+    <dialog id="mural-dialog" aria-labelledby="mural-heading">
+      <div class="row"><h3 id="mural-heading">Relato completo</h3><button type="button" autofocus>Fechar</button></div>
+      <p id="mural-full" tabindex="0"></p>
+    </dialog>
+  </div>
+</section>
 <section id="doacao"><div class="wrap campaign"><div><p class="cargo">Doação de órgãos</p><h2>Se você disser sim,<br> a vida continua.</h2>
 <p>Criei essa marca para incentivar uma conversa que pode começar em casa. Se você deseja doar seus órgãos, conte à sua família.</p>
 <a class="more" href="videos/?tema=doacao">Ver vídeos sobre doação →</a></div>
@@ -166,6 +247,7 @@
           <li><a href="#doacao">Doação de órgãos</a></li><li><a href="#camisetas">Camisetas</a></li>
           <li><a href="#ebooks">E-books</a></li>
           <li><a href="#grupo">Grupo de pacientes</a></li>
+          <li><a href="#mural">Mural</a></li>
         </ul>
       </nav>
       <nav aria-label="Redes sociais do Canal Renal">
@@ -247,6 +329,165 @@
     popup.showModal();
     remember();
   },15000);
+})();
+</script>
+<script>
+(() => {
+  const get = key => document.getElementById('mural-' + key);
+  const form = get('form'), story = get('story'), send = get('submit'), status = get('status');
+  const theme = get('title').textContent.trim();
+  form.elements.tema.defaultValue = theme;
+  const count = () => {
+    story.setCustomValidity('');
+    get('count').textContent = story.value.length.toLocaleString('pt-BR') + ' / 2.000 caracteres';
+  };
+  story.addEventListener('input', count);
+  count();
+  let busy = false, waitUntil = 0;
+  const message = (text, error = false) => {
+    status.classList.toggle('error', error);
+    status.textContent = text;
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy || get('extra').value) return;
+    if (!story.value.trim() || story.value.length > 2000) {
+      story.setCustomValidity('Escreva um relato de até 2.000 caracteres.');
+      story.reportValidity();
+      return;
+    }
+    if (!form.reportValidity()) return;
+    if (Date.now() < waitUntil) {
+      message('Aguarde alguns segundos antes de enviar outro relato.', true);
+      return;
+    }
+    const payload = {
+      tema: form.elements.tema.value, nome: get('name').value.trim(),
+      relato: story.value.trim(), origem: form.elements.origem.value
+    };
+    busy = true;
+    send.disabled = story.readOnly = get('name').readOnly = get('consent').disabled = true;
+    message('Enviando…');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      // Só limpar o formulário depois da confirmação do Apps Script. Nunca repetir automaticamente, pois a linha pode já existir.
+      const response = await fetch(form.action, {
+        method:'POST', mode:'cors', credentials:'omit', referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:JSON.stringify(payload), signal:controller.signal
+      });
+      if (!response.ok) throw Error();
+      const result = await response.json();
+      if (result.ok !== true) {
+        message('O relato não foi gravado. Seu texto continua aqui. Tente novamente mais tarde.', true);
+        return;
+      }
+      waitUntil = Date.now() + 30000;
+      form.reset();
+      count();
+      message('Relato recebido. Ele só aparece no site depois de aprovado.');
+    } catch {
+      message('Não foi possível confirmar o envio. Seu texto continua aqui. Verifique a conexão antes de tentar novamente.', true);
+    } finally {
+      clearTimeout(timer);
+      busy = send.disabled = story.readOnly = get('name').readOnly = get('consent').disabled = false;
+    }
+  });
+  send.disabled = false;
+
+  let approved = [];
+  const reader = get('reader'), dialog = get('dialog'), pause = get('pause'), preview = get('text');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, timer, paused = motion.matches, hovering = false;
+  function schedule() {
+    clearTimeout(timer);
+    pause.textContent = paused ? 'Retomar' : 'Pausar';
+    if (approved.length < 2 || paused || document.hidden || dialog.open || hovering ||
+        reader.contains(document.activeElement)) return;
+    timer = setTimeout(() => show(1), 18000);
+  }
+  function show(step) {
+    index = (index + step + approved.length) % approved.length;
+    const chars = Array.from(approved[index]);
+    preview.textContent = chars.length > 300 ? chars.slice(0, 300).join('') + '…' : approved[index];
+    preview.scrollTop = 0;
+    get('read').hidden = chars.length <= 300;
+    get('position').textContent = (index + 1) + ' de ' + approved.length;
+    schedule();
+  }
+  get('controls').hidden = approved.length < 2;
+  get('prev').onclick = () => show(-1);
+  get('next').onclick = () => show(1);
+  pause.onclick = () => {
+    paused = !paused;
+    if (!paused) { pause.blur(); hovering = false; }
+    schedule();
+  };
+  get('read').onclick = () => {
+    get('full').textContent = approved[index];
+    dialog.showModal();
+    get('full').scrollTop = 0;
+    schedule();
+  };
+  dialog.querySelector('button').onclick = () => dialog.close();
+  dialog.onclose = () => { get('full').textContent = ''; schedule(); };
+  reader.onpointerenter = e => { hovering = e.pointerType === 'mouse'; schedule(); };
+  reader.onpointerleave = () => { hovering = false; schedule(); };
+  reader.onpointerdown = e => {
+    if (e.pointerType === 'touch' && !e.target.closest('button')) { paused = true; schedule(); }
+  };
+  reader.onfocusin = schedule;
+  reader.onfocusout = () => setTimeout(schedule, 0);
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', () => { paused = motion.matches; schedule(); });
+
+  // O servidor só pode retornar textos aprovados. Sem acesso à planilha pelo navegador.
+  let loading = false;
+  function renderList(texts, emptyMessage) {
+    if (texts.length && JSON.stringify(texts) === JSON.stringify(approved)) return;
+    const current = approved[index];
+    clearTimeout(timer);
+    if (dialog.open && !texts.includes(current)) dialog.close();
+    approved = texts;
+    index = Math.max(0, approved.indexOf(current));
+    get('controls').hidden = texts.length < 2;
+    if (!texts.length) {
+      get('read').hidden = true;
+      preview.textContent = emptyMessage;
+      get('full').textContent = '';
+      return;
+    }
+    if (!dialog.open) get('full').textContent = '';
+    show(0);
+  }
+  async function refresh() {
+    if (loading || document.hidden) return;
+    loading = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const url = new URL(form.action);
+      url.searchParams.set('origem', 'mural');
+      url.searchParams.set('t', Date.now());
+      const response = await fetch(url, {cache:'no-store', credentials:'omit',
+        referrerPolicy:'no-referrer', signal:controller.signal});
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (data.ok !== true || !Array.isArray(data.relatos) ||
+          !data.relatos.every(t => typeof t === 'string' && t.trim() && t.length <= 2000)) throw Error();
+      renderList(data.relatos, 'Este mural está começando.');
+    } catch {
+      renderList([], 'Não foi possível carregar os relatos agora. Vamos tentar novamente em instantes.');
+    } finally {
+      clearTimeout(timeout);
+      loading = false;
+    }
+  }
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
 })();
 </script>
 </body></html>
