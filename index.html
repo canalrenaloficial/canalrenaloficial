@@ -113,31 +113,35 @@ h2{font-size:clamp(30px,4.2vw,44px)}
   section{scroll-margin-top:118px}
 }
 
-/* abertura grande */
-.hero{background:linear-gradient(150deg,#1d4a2f 0%,#10261a 55%,var(--bg) 100%);border-bottom:1px solid var(--line);padding:80px 0 64px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-.hero .cargo{font-size:15px;font-weight:700;color:var(--green);margin-bottom:16px}
-.hero h1{font-size:clamp(40px,5.8vw,64px);max-width:620px}
-.hero h1 em{font-style:normal;color:var(--green)}
-.hero p.sub{font-size:18.5px;color:var(--body-text);max-width:580px;margin-top:22px}
-.hero p.sub strong{color:var(--ink)}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.hero-photo{align-self:start}
-.hero-photo img{border-radius:14px;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:top;width:100%;max-height:620px;border:1px solid #33503c;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.hero-photo figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
-.hero-photo figcaption b{color:var(--ink);font-weight:600}
-.hero-photo .provisoria{display:block;margin-top:2px;font-size:12.5px;font-style:italic}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid var(--line)}
-.stat{padding:24px 24px 4px 0}
-.stat + .stat{border-left:1px solid var(--line);padding-left:24px}
-.stat b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3.6vw,38px);font-weight:700;color:var(--green);line-height:1.1}
-.stat span{display:block;margin-top:6px;color:var(--muted);font-size:14.5px}
+/* Abertura */
+.hero{padding:clamp(42px,5vw,76px) 0;background:radial-gradient(ellipse at 82% 35%,#234e36,transparent 54%),linear-gradient(125deg,#112f20,#0b1912);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 39%;align-items:center;gap:5%}
+.hero .cargo{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:var(--green)}
+.hero .cargo::before{content:"";width:34px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(42px,4.6vw,52px);letter-spacing:-.035em;line-height:1.12;margin:22px 0;text-wrap:balance}
+.hero h1 em{display:block;color:var(--green);font-style:normal}
+.hero .sub{font-size:clamp(17px,1.55vw,19px);line-height:1.65;color:var(--body-text);max-width:51ch;text-wrap:pretty}
+.hero strong{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 16px}
+.hero-ctas .btn-green{color:#082616;background:var(--green);font-weight:700}
+.hero-ctas .btn-green:hover{background:var(--green-hover)}
+.hero-ctas .btn-outline{border-color:#638571}
+.hero .catalog-info{color:#b8cdbf;font-size:14px}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 20px 48px #030c0755}
+.hero-photo img{width:100%;height:auto}
+.hero-photo figcaption{position:absolute;inset:auto 0 0;padding:68px 24px 22px;background:linear-gradient(transparent,#05160ff2);font-size:14px;color:#ccedda}
+.hero-photo b{display:block;font-size:19px;color:white}
 @media(max-width:860px){
-  .hero{padding:48px 0 52px}
-  .hero-grid{grid-template-columns:1fr;gap:38px}
-  .hero-photo{max-width:420px}
-  .stat{padding-right:12px}.stat + .stat{padding-left:16px}
+ .hero{padding:36px 0}
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:32px;max-width:610px;margin:auto}
+ .hero h1{font-size:clamp(25px,8.1vw,48px);margin:18px 0}
+ .hero .cargo{font-size:11px;letter-spacing:.09em}
+ .hero-photo{width:min(100%,420px);justify-self:center}
+ .hero-ctas{margin:24px 0 12px;gap:10px}
+ .hero-ctas .btn{padding:12px 14px;font-size:15px;flex:1 1 auto}
+ .hero .catalog-info{font-size:13px}
 }
+@media(max-width:360px){.hero h1{font-size:7.9vw}.hero-ctas .btn{flex-basis:100%}}
 
 /* história / sobre */
 .about-grid{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start}
@@ -403,25 +407,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="cargo">Marcel Zanetti · @canalrenal</p>
-          <h1>Doença renal sem rodeio: <em>de paciente para paciente.</em></h1>
-          <p class="sub"><strong>Paciente renal há 26 anos.</strong> Cobro o que ninguém cobra pela causa renal.</p>
+          <p class="cargo">De paciente para paciente</p>
+          <h1>Quanto mais você sabe, <em>menos você sofre!</em></h1>
+          <p class="sub">Sou Marcel Zanetti e faço <strong>hemodiálise há 26 anos</strong>. Criei o Canal Renal para ajudar você a entender a doença renal, tirar dúvidas sobre o tratamento e conhecer seus direitos.</p>
           <div class="hero-ctas">
-            <a class="btn btn-green" href="#camisetas">Ver camisetas</a>
-            <a class="btn btn-outline" href="#ebooks">Ver e-books</a>
+            <a class="btn btn-green" href="/videos/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.8a1 1 0 0 1 1.5-.86l14 8.2a1 1 0 0 1 0 1.72l-14 8.2A1 1 0 0 1 5 20.2Z"/></svg>Ver vídeos</a>
+            <a class="btn btn-outline" href="#historia">Minha história</a>
           </div>
+          <p class="catalog-info">270 vídeos organizados em 17 temas</p>
         </div>
         <figure class="hero-photo">
-          <img src="bfd465128e.jpg" width="880" height="1100" fetchpriority="high" alt="Marcel Zanetti, criador do Canal Renal, vestindo a camiseta SIM">
-          <figcaption><b>Marcel Zanetti</b> · paciente renal
-            <span class="provisoria">Foto provisória — será substituída pela foto de roupa social.</span>
-          </figcaption>
+          <img src="bfd465128e.jpg" width="880" height="1100" fetchpriority="high" alt="Marcel Zanetti vestindo a camiseta SIM">
+          <figcaption><b>Marcel Zanetti</b>@canalrenal</figcaption>
         </figure>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>26 anos</b><span>de hemodiálise</span></div>
-        <div class="stat"><b>+9 mil</b><span>seguidores no Instagram</span></div>
-        <div class="stat"><b>E-books</b><span>Em breve</span></div>
       </div>
     </div>
   </section>
