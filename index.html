@@ -652,8 +652,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
     <div class="footer-bottom">
       <p>Conteúdo educacional, feito por um paciente renal a partir da experiência de 26 anos de hemodiálise. Não substitui a orientação da sua equipe de saúde — decisão sobre tratamento é sempre com o seu médico.</p>
     </div>
+    <p style="margin:24px 0 0;padding-top:18px;border-top:1px solid #ffffff26;color:#bcd0c2;font-size:14px;line-height:1.6;text-align:center;text-wrap:balance">© <span id="ano-copyright">2027</span> Canal Renal · Marcel Zanetti. Todos os direitos reservados.</p>
   </div>
 </footer>
+<script>
+  document.getElementById('ano-copyright').textContent = new Date().getFullYear();
+</script>
 
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada da camiseta" hidden>
