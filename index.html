@@ -84,7 +84,7 @@
 .mural-box{padding:clamp(18px,3vw,34px);border:1px solid var(--line);background:white;border-radius:20px;box-shadow:0 8px 26px #06231a0a}
 #mural h3{margin-bottom:16px;color:var(--forest)}
 #mural .mural-hint{color:var(--secondary);font-size:.94rem;line-height:1.5;margin-top:12px}
-#mural .mural-quote{font:700 4rem/.7 Georgia,serif;color:var(--leaf);display:block;margin:12px 0 0}
+#mural .mural-quote:not([hidden]){font:700 4rem/.7 Georgia,serif;color:var(--leaf);display:block;margin:12px 0 0}
 #mural-text,#mural-full{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
 #mural-text{max-height:16em;overflow-y:auto;font-size:1.09rem;margin-bottom:14px}
 #mural-controls{border-top:1px solid var(--line);padding-top:16px;margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -169,8 +169,8 @@
     <div class="mural-layout">
       <div>
         <div class="mural-box" id="mural-reader" role="region" aria-label="Relatos anônimos" aria-roledescription="carrossel">
-          <h3>Relatos da comunidade</h3>
-          <span class="mural-quote" aria-hidden="true">“</span>
+          <h3 id="mural-card-title">Relatos da comunidade</h3>
+          <span id="mural-quote" class="mural-quote" hidden aria-hidden="true">“</span>
           <p id="mural-text" tabindex="0">Buscando relatos da comunidade…</p>
           <button id="mural-read" type="button" aria-haspopup="dialog" hidden>Ler relato completo</button>
           <div id="mural-controls" hidden>
@@ -186,7 +186,7 @@
       <form id="mural-form" class="mural-box" method="post" autocomplete="off"
         action="https://script.google.com/macros/s/AKfycbwEhdFYNckzNvQNBThoZRN295MuEdyZPnU1TqoiOMoZl6OX_I8SBD4N08nApLuGp6Po/exec">
         <h3>Escreva seu relato</h3>
-        <p class="mural-hint" id="mural-privacy">Só o texto aprovado aparece aqui. Se você informar seu nome, ele ficará na planilha privada da administração. Evite detalhes que permitam reconhecer você. <a href="/privacidade/">Privacidade e retirada de relatos</a>.</p>
+        <p class="mural-hint" id="mural-privacy">Seu relato só aparece no Mural depois de aprovado. Se você informar seu nome, ele será guardado pela moderação e não será publicado. <a href="/privacidade/">Privacidade e retirada de relatos</a>.</p>
         <input type="hidden" name="tema">
         <input type="hidden" name="origem" value="mural">
         <label for="mural-name">Seu nome (opcional)</label>
@@ -448,6 +448,7 @@
 
   // O servidor só pode retornar textos aprovados. Sem acesso à planilha pelo navegador.
   let loading = false, nearby = false;
+  const invitation = 'Que palavras você gostaria de ouvir hoje? Talvez outro paciente também precise delas.';
   function renderList(texts, emptyMessage) {
     if (texts.length && JSON.stringify(texts) === JSON.stringify(approved)) return;
     const current = approved[index];
@@ -455,6 +456,9 @@
     if (dialog.open && !texts.includes(current)) dialog.close();
     approved = texts;
     index = Math.max(0, approved.indexOf(current));
+    get('quote').hidden = !texts.length;
+    get('card-title').textContent = !texts.length && emptyMessage === invitation
+      ? 'Uma palavra para outro paciente' : 'Relatos da comunidade';
     get('controls').hidden = texts.length < 2;
     if (!texts.length) {
       get('read').hidden = true;
@@ -480,7 +484,7 @@
       const data = await response.json();
       if (data.ok !== true || !Array.isArray(data.relatos) ||
           !data.relatos.every(t => typeof t === 'string' && t.trim() && t.length <= 2000)) throw Error();
-      renderList(data.relatos, 'Este mural está começando. Sua experiência pode ajudar outro paciente a se sentir menos sozinho.');
+      renderList(data.relatos, invitation);
     } catch {
       renderList([], 'Não foi possível carregar os relatos agora. Vamos tentar novamente em instantes.');
     } finally {
